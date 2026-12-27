@@ -1,0 +1,23 @@
+package com.codeinfini.module04;
+
+import com.codeinfini.module04.paiement.Carte;
+import com.codeinfini.module04.paiement.Especes;
+import com.codeinfini.module04.paiement.Paiement;
+import com.codeinfini.module04.paiement.Virement;
+
+public class Descriptions {
+
+    void main() {
+        IO.println(decrire(new Carte(120, "Awa Diallo")));
+        IO.println(decrire(new Virement(4800, "Banque du Sud")));
+        IO.println(decrire(new Especes(35)));
+    }
+
+    String decrire(Paiement paiement) {
+        return switch (paiement) {
+            case Carte carte -> "Carte de " + carte.titulaire();
+            case Virement virement -> "Virement depuis " + virement.banque();
+            case Especes especes -> "Espèces : " + especes.montant() + " EUR";
+        };
+    }
+}

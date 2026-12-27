@@ -22,10 +22,7 @@ Le cours et les trois exercices sont dans [cours/module-03](cours/module-03/READ
 
 ## Module 4 : pattern matching
 
-1. Réécrivez `Rapports.decrire` avec un `switch` sur le type, une garde `when` et un pattern de record.
-2. Ajoutez un type `Formation` à l'interface scellée. Quelles méthodes le compilateur vous oblige-t-il à compléter ?
-
-Solution de la partie 1 : `Rapports.decrire`
+Le cours et les trois exercices sont dans [cours/module-04](cours/module-04/README.md).
 
 ## Module 5 : collections et streams modernes
 

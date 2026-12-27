@@ -538,3 +538,5 @@ Les champs, les méthodes `get`, `equals`, `hashCode` et `toString` ont disparu.
 - [JEP 395 : records](https://openjdk.org/jeps/395)
 - [JEP 409 : classes scellées](https://openjdk.org/jeps/409)
 - [JEP 513 : corps de constructeur flexibles](https://openjdk.org/jeps/513)
+
+**Module suivant :** [pattern matching](../module-04/README.md)
