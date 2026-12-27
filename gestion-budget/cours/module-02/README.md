@@ -10,7 +10,7 @@
 - partager du code entre les méthodes d'une interface ;
 - écrire la Javadoc en Markdown.
 
-**Avant de commencer :** faites le [module 1](../module-01/README.md). Les exemples complets commencent par un commentaire qui donne le nom du fichier. Copiez l'exemple dans ce fichier, puis lancez-le, par exemple avec `java TypesLocaux.java`.
+**Avant de commencer :** faites le [module 1](../module-01/README.md). Les exemples complets commencent par un commentaire qui donne le nom du fichier. Copiez l'exemple dans ce fichier, puis lancez-le, par exemple avec `java TypesLocaux.java`. Les exemples en plusieurs fichiers sont déjà dans le dépôt.
 
 Dans ces fichiers compacts, les imports sont facultatifs. Nous les écrivons quand même, pour montrer d'où vient chaque classe.
 
@@ -139,12 +139,19 @@ int prixApresRemise(String article, int prix) {
 
 ### Le compilateur vérifie les oublis
 
-Un `switch` qui donne une valeur doit prévoir tous les cas. Avec une énumération, on peut se passer de `default` :
+Un `switch` qui donne une valeur doit prévoir tous les cas. Avec une énumération, on peut se passer de `default`.
+
+**Fichier 1, l'énumération : `Priorite.java`**
 
 ```java
-// Priorites.java
-enum Priorite { BASSE, NORMALE, URGENTE }
+public enum Priorite {
+    BASSE, NORMALE, URGENTE
+}
+```
 
+**Fichier 2, le programme : `Delais.java`**
+
+```java
 void main() {
     IO.println(delaiEnJours(Priorite.URGENTE));
 }
@@ -158,11 +165,17 @@ int delaiEnJours(Priorite priorite) {
 }
 ```
 
+Les deux fichiers sont dans le dossier [delais](delais). Aucun import n'est nécessaire, car ils sont au même endroit. Depuis `gestion-budget` :
+
+```bash
+java cours/module-02/delais/Delais.java
+```
+
 ```text
 1
 ```
 
-Supprimez la ligne `case BASSE` et relancez. Java refuse de compiler :
+Supprimez la ligne `case BASSE` dans `Delais.java` et relancez. Java refuse de compiler :
 
 ```text
 error: the switch expression does not cover all possible input values
@@ -273,11 +286,15 @@ Ici, l'exception annonce que le texte n'est pas un nombre. La réponse est toujo
 
 ## 7. Partager du code dans une interface (Java 9)
 
-Depuis Java 8, une interface peut contenir des méthodes `default`. Depuis Java 9, elle peut aussi contenir des méthodes `private`, qui évitent de répéter le même code :
+Depuis Java 8, une interface peut contenir des méthodes `default`. Depuis Java 9, elle peut aussi contenir des méthodes `private`, qui évitent de répéter le même code.
+
+L'exemple comporte trois fichiers, rangés dans le même dossier. En Java, on place normalement chaque interface et chaque classe dans son propre fichier, qui porte le même nom.
+
+**Fichier 1, l'interface : `Affichable.java`**
 
 ```java
-// Affichage.java
-interface Affichable {
+public interface Affichable {
+
     String nom();
 
     default String titre() {
@@ -292,13 +309,29 @@ interface Affichable {
         return "[ " + texte + " ]";
     }
 }
+```
 
-class Departement implements Affichable {
+- `nom()` n'a pas de corps : chaque classe doit l'écrire.
+- `titre()` et `resume()` sont des méthodes `default` : les classes les reçoivent toutes prêtes.
+- `encadrer(...)` est `private` : seules les méthodes de l'interface peuvent l'appeler. Sans elle, il faudrait écrire les crochets deux fois.
+
+**Fichier 2, la classe : `Departement.java`**
+
+```java
+public class Departement implements Affichable {
+
+    @Override
     public String nom() {
         return "Informatique";
     }
 }
+```
 
+`implements Affichable` signifie que la classe respecte l'interface. Elle écrit seulement `nom()`.
+
+**Fichier 3, le programme : `Affichage.java`**
+
+```java
 void main() {
     Departement departement = new Departement();
     IO.println(departement.titre());
@@ -306,12 +339,22 @@ void main() {
 }
 ```
 
+Ce fichier contient seulement `main`. Il crée un département et appelle les deux méthodes reçues de l'interface.
+
+**Lancer l'exemple.** Les trois fichiers sont dans le dossier [affichage](affichage). Depuis `gestion-budget` :
+
+```bash
+java cours/module-02/affichage/Affichage.java
+```
+
 ```text
 [ INFORMATIQUE ]
 [ Informatique ]
 ```
 
-`Departement` ne voit pas la méthode `encadrer` : elle reste un détail de l'interface.
+Java trouve et compile lui-même les deux autres fichiers, comme vu dans le module 1.
+
+**Pourquoi n'y a-t-il aucun import ?** `String` et `IO` sont dans `java.lang`, toujours disponible. `Affichable` et `Departement` sont dans le même dossier et n'ont pas de paquet : ils se voient sans import. Dans un vrai projet, une classe d'un autre paquet demanderait un import.
 
 ## 8. Écrire la Javadoc en Markdown (Java 23)
 
