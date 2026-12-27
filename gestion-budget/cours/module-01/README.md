@@ -93,15 +93,56 @@ void main() {
 }
 ```
 
-Trois choses ont changé :
+Ligne par ligne :
+
+- `void main()` déclare la méthode que Java exécute au lancement. `void` signifie qu'elle ne renvoie aucun résultat.
+- Les accolades `{` et `}` entourent les instructions à exécuter.
+- `IO.println(...)` affiche un texte, puis passe à la ligne.
+
+Trois choses ont changé par rapport à Java 8 :
 
 - **La classe est implicite.** Java la crée à partir du nom du fichier. On parle de fichier source compact.
 - **`main` est une méthode d'instance.** Les mots `public` et `static` et le paramètre `String[] args` deviennent facultatifs.
 - **`IO.println` remplace `System.out.println`.** La classe `IO` propose aussi `IO.readln` pour lire une réponse au clavier.
 
-Un fichier compact importe aussi tout le module `java.base`. `List`, `Path` ou `LocalDate` s'utilisent donc sans import.
+### Et les imports ?
 
-Un fichier compact peut contenir des champs et plusieurs méthodes. En revanche, aucune autre classe ne peut l'utiliser par son nom. Quand le programme grandit, entourez le code d'une classe et ajoutez les imports : le reste ne change pas.
+Le programme ci-dessus est complet : il ne lui manque aucun import. `IO` se trouve dans le paquet `java.lang`, comme `String` et `System`, et Java importe toujours ce paquet.
+
+En général, les autres classes demandent un import. Voici un fichier `Echeance.java` avec ses imports écrits en entier :
+
+```java
+import java.time.LocalDate;
+import java.util.List;
+
+void main() {
+    List<String> departements = List.of("Informatique", "Commercial", "RH");
+    LocalDate echeance = LocalDate.of(2025, 12, 31);
+
+    IO.println("Départements : " + departements);
+    IO.println("Budget à rendre le " + echeance);
+}
+```
+
+```text
+Départements : [Informatique, Commercial, RH]
+Budget à rendre le 2025-12-31
+```
+
+Chaque import indique où se trouve une classe : `LocalDate` est dans `java.time`, et `List` dans `java.util`.
+
+Supprimez maintenant les deux lignes `import` et relancez `java Echeance.java` : le résultat est le même. Dans un fichier compact, Java importe automatiquement tout le module `java.base`, qui contient ces deux paquets.
+
+| Où écrivez-vous le code ? | `String`, `System`, `IO` | `List`, `LocalDate`, `Path` |
+| --- | --- | --- |
+| Fichier compact, sans classe | Aucun import | Import facultatif |
+| Classe ordinaire | Aucun import | Import obligatoire |
+
+**Conseil pour débuter :** écrivez les imports même quand ils sont facultatifs. Vous apprendrez où se trouve chaque classe, et votre code marchera encore si vous le placez dans une classe ordinaire.
+
+### Faire grandir le programme
+
+Un fichier compact peut contenir des champs et plusieurs méthodes. En revanche, aucune autre classe ne peut l'utiliser par son nom. Quand le programme grandit, entourez le code d'une classe et ajoutez les imports qui manquent : le reste ne change pas.
 
 **Pour les professionnels :** la méthode `main` d'instance marche aussi dans une classe ordinaire. C'est ce que fait [`Application`](../../budget-moderne/src/main/java/fr/javamoderne/budget/Application.java) dans `budget-moderne`.
 
@@ -217,6 +258,8 @@ Dépenses de l'entreprise
 <summary>Indice</summary>
 
 `Files.readAllLines(Path.of("..."))` renvoie les lignes du fichier, et `ligne.split(";")` en sépare les colonnes. La méthode `main` peut déclarer `throws IOException`.
+
+Les imports utiles sont `java.io.IOException`, `java.nio.file.Files` et `java.nio.file.Path`.
 
 </details>
 
