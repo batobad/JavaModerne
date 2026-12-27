@@ -1,0 +1,9 @@
+# type;id;libelle;date;departement;detail1;detail2;devise
+ACHAT;D001;Ordinateurs portables;2025-01-06;Informatique;4800.00;TechPro;EUR
+ABONNEMENT;D002;Hébergement cloud;2025-01-10;Informatique;350.00;12;USD
+FRAIS;D003;Visite client Lyon;2025-01-13;Commercial;930;Awa Diallo;EUR
+ACHAT;D004;Salon professionnel;2025-02-03;Commercial;6200.00;ExpoSud;EUR
+ABONNEMENT;D005;Logiciel de paie;2025-02-05;RH;90.00;12;EUR
+FRAIS;D006;Forum emploi;2025-02-18;RH;240;Luc Martin;EUR
+ACHAT;D007;Écrans;2025-03-04;Informatique;1500.00;TechPro;EUR
+ACHAT;D008;Brochures;2025-03-11;Commercial;780.50;ImprimPlus;GBP

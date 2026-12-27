@@ -1,0 +1,35 @@
+# Gestion de budget
+
+Ce projet sert de fil rouge au cours JavaModerne. La même application de gestion de budget d'entreprise y existe en deux versions :
+
+- `budget-java8` : le point de départ, écrit en Java 8 ;
+- `budget-moderne` : le résultat visé, écrit en Java 25.
+
+Les deux versions lisent le même fichier de dépenses et calculent les mêmes totaux, ce que vérifient leurs tests. Les montants, les taux de change et le tarif kilométrique sont fictifs.
+
+## Prérequis
+
+- JDK 25
+- Maven 3.9 ou plus récent
+
+## Compiler et tester
+
+```bash
+cd gestion-budget
+mvn verify
+```
+
+## Lancer
+
+Depuis le dossier `gestion-budget` :
+
+```bash
+java -cp budget-java8/target/classes fr.javamoderne.budget.Application
+java -cp budget-moderne/target/classes fr.javamoderne.budget.Application
+```
+
+Si les accents s'affichent mal, ajoutez `-Dstdout.encoding=UTF-8` après `java`.
+
+## Suivre le cours
+
+Les exercices de chaque module sont dans [EXERCICES.md](EXERCICES.md). Travaillez dans `budget-java8`, puis comparez avec `budget-moderne`. À partir du module 1, passez `maven.compiler.release` de `8` à `25` dans `budget-java8/pom.xml`.
