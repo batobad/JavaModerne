@@ -36,7 +36,50 @@ java -cp budget-moderne/target/classes io.github.batobad.budget.Application XOF
 
 Le budget est le même, converti dans la devise choisie. Le taux du franc CFA est le taux officiel, fixe : 1 euro vaut 655,957 francs CFA. Les autres taux sont fictifs.
 
-Si les accents s'affichent mal, ajoutez `-Dstdout.encoding=UTF-8` après `java`.
+## Sous Windows
+
+Toutes les commandes du cours sont prévues pour un terminal **PowerShell**. Quand une commande change sous Windows, le cours donne les deux versions.
+
+**Installer Java 25.** Dans PowerShell :
+
+```powershell
+winget install Microsoft.OpenJDK.25
+```
+
+Fermez puis rouvrez le terminal, et vérifiez avec `java -version`. Pour Maven, suivez [le guide d'installation officiel](https://maven.apache.org/install.html), puis vérifiez avec `mvn -version`.
+
+**Afficher les accents et les montants.** Au début de chaque session, tapez :
+
+```powershell
+chcp 65001
+```
+
+Le terminal passe alors en UTF-8. Sans cette commande, des `?` peuvent apparaître à la place de certains caractères, comme `€` ou les espaces dans `3 148 594 F CFA`. Le calcul, lui, reste juste.
+
+**Trois différences à connaître :**
+
+| Situation | Linux et macOS | PowerShell |
+| --- | --- | --- |
+| Continuer une commande à la ligne suivante | `\` en fin de ligne | `` ` `` en fin de ligne |
+| Option `-D` qui contient un point | `-Dstdout.encoding=UTF-8` | `"-Dstdout.encoding=UTF-8"`, avec des guillemets |
+| Supprimer un dossier, par exemple `image` | `rm -r image` | `Remove-Item -Recurse image` |
+
+Les chemins avec `/`, comme `cours/module-01`, marchent aussi dans PowerShell.
+
+## Avec IntelliJ IDEA
+
+Il faut la version 2025.2 ou une version plus récente, qui prend en charge Java 25. Ouvrez le dossier `gestion-budget`, puis choisissez le JDK 25 dans **File > Project Structure > Project**.
+
+**Taper les commandes du cours.** Ouvrez l'onglet **Terminal**, en bas de la fenêtre. Si Maven est installé et que son dossier `bin` est dans la variable `PATH`, `mvn verify` y marche directement. Sous Windows, ce terminal ouvre en général PowerShell : utilisez alors les commandes pour Windows.
+
+**Si `mvn` n'est pas reconnu :**
+
+- Vous venez d'installer Maven ? Fermez IntelliJ et rouvrez-le.
+- Maven n'est pas installé ? IntelliJ contient le sien. Ouvrez la fenêtre **Maven**, à droite, puis double-cliquez sur **Lifecycle > verify**.
+
+**Lancer l'application.** Ouvrez `Application` et cliquez sur le triangle vert à côté de `main`. Pour choisir la devise, ouvrez **Run > Edit Configurations** et écrivez `XOF` dans **Program arguments**.
+
+Les petits programmes du dossier `cours` se lancent plutôt depuis le terminal, avec la commande donnée dans chaque module.
 
 ## Suivre le cours
 

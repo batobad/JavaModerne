@@ -11,6 +11,8 @@
 
 **Vous débutez avec les streams ?** Le [module 0](../module-00/README.md) en explique les bases. Il sera utile à partir du module 5.
 
+**Vous êtes sous Windows ?** La partie [Sous Windows](../../README.md#sous-windows) explique comment installer Java 25 et afficher les accents.
+
 **Avant de commencer :** la commande `java -version` doit afficher une version 25. Pour l'exercice, il faut aussi Maven.
 
 ## 1. Le problème de départ

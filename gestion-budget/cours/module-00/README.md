@@ -11,6 +11,8 @@
 
 Les streams existent depuis Java 8. Tout le code de ce module s'écrit donc en Java 8. Pour lancer les exemples avec les commandes ci-dessous, utilisez le JDK 25, comme dans le reste du cours.
 
+**Vous êtes sous Windows ?** Lisez d'abord la partie [Sous Windows](../../README.md#sous-windows) : elle évite les problèmes d'accents.
+
 Chaque programme fait le même travail deux fois :
 
 - la méthode `avant` utilise une boucle, comme avant Java 8 ;

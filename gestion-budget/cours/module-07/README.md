@@ -197,7 +197,7 @@ Si vous voyez un jour `Ã©` à la place de `é`, vous savez maintenant d'où vi
 **Deux précisions :**
 
 - `Files.readString` et `Files.writeString` utilisaient déjà UTF-8 avant Java 18.
-- L'affichage dans le terminal suit toujours les réglages du terminal. Si les accents sont faux à l'écran sous Windows, ajoutez `-Dstdout.encoding=UTF-8` après `java`, et tapez d'abord `chcp 65001` dans le terminal.
+- L'affichage dans le terminal suit toujours les réglages du terminal. Si les accents sont faux à l'écran sous Windows, tapez d'abord `chcp 65001` dans le terminal. Voir [Sous Windows](../../README.md#sous-windows).
 
 ## 5. Un petit serveur web pour les tests (Java 18)
 

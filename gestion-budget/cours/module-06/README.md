@@ -401,7 +401,7 @@ public class Groupe {
 Comme c'est une preview, il faut l'activer. Depuis le dossier `gestion-budget` :
 
 ```bash
-java --enable-previewcours/module-06/src/io/github/batobad/module06/Groupe.java
+java --enable-preview cours/module-06/src/io/github/batobad/module06/Groupe.java
 ```
 
 ```text

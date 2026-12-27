@@ -146,15 +146,14 @@ public class Rapport {
 Jusqu'ici, `java` lançait directement un fichier source. Avec plusieurs modules, on compile d'abord. Depuis le dossier `gestion-budget` :
 
 ```bash
-javac -d target/module-08 --module-source-path cours/module-08/src \
-  --module io.github.batobad.calcul,io.github.batobad.rapport
+javac -d target/module-08 --module-source-path cours/module-08/src --module "io.github.batobad.calcul,io.github.batobad.rapport"
 ```
 
 - `-d` donne le dossier où ranger les classes compilées.
 - `--module-source-path` donne le dossier qui contient les modules.
 - `--module` donne les modules à compiler.
 
-> **Sous Windows**, le caractère `\` en fin de ligne ne marche pas. Écrivez chaque commande de ce module sur une seule ligne, sans ce caractère.
+Cette commande est la même sous Linux, macOS et Windows. Dans PowerShell, gardez les guillemets autour des noms séparés par une virgule. Les commandes plus longues, dans la suite, ont une version pour Windows. Voir aussi [Sous Windows](../../README.md#sous-windows).
 
 On lance ensuite le programme :
 
@@ -234,12 +233,25 @@ L'application `budget-moderne` est déjà un module. Son fichier [module-info.ja
 mvn verify
 ```
 
+**Linux et macOS :**
+
 ```bash
 jlink -p budget-moderne/target/classes \
   --add-modules io.github.batobad.budget,jdk.localedata \
   --include-locales fr \
   --strip-debug --no-header-files --no-man-pages --compress zip-6 \
   --launcher budget=io.github.batobad.budget/io.github.batobad.budget.Application \
+  --output image
+```
+
+**Windows (PowerShell) :**
+
+```powershell
+jlink -p budget-moderne/target/classes `
+  --add-modules "io.github.batobad.budget,jdk.localedata" `
+  --include-locales fr `
+  --strip-debug --no-header-files --no-man-pages --compress zip-6 `
+  --launcher budget=io.github.batobad.budget/io.github.batobad.budget.Application `
   --output image
 ```
 
@@ -253,12 +265,20 @@ jlink -p budget-moderne/target/classes \
 | `--launcher` | Créer une commande `budget` qui lance l'application |
 | `--output` | Le dossier à créer |
 
-`jlink` refuse d'écrire dans un dossier qui existe déjà. Pour recommencer, supprimez d'abord le dossier `image`.
+`jlink` refuse d'écrire dans un dossier qui existe déjà. Pour recommencer, supprimez d'abord le dossier `image`, avec `rm -r image` ou, dans PowerShell, `Remove-Item -Recurse image`.
 
-Lancez l'application en francs CFA. Sous Windows, la commande est `image\bin\budget.bat XOF`.
+Lancez l'application en francs CFA.
+
+**Linux et macOS :**
 
 ```bash
 image/bin/budget XOF
+```
+
+**Windows (PowerShell) :**
+
+```powershell
+image/bin/budget.bat XOF
 ```
 
 Le début du résultat :
@@ -298,6 +318,8 @@ Il n'y a que trois modules : le vôtre, `java.base` et `jdk.localedata`. Les num
 
 Le type `app-image` marche partout sans autre outil. Il crée un simple dossier, utile pour un premier essai. On réutilise l'image de la partie 7 :
 
+**Linux et macOS :**
+
 ```bash
 jpackage --type app-image --name budget \
   --runtime-image image \
@@ -305,10 +327,27 @@ jpackage --type app-image --name budget \
   --dest target/livraison
 ```
 
-Sous Linux, lancez ensuite :
+**Windows (PowerShell) :**
+
+```powershell
+jpackage --type app-image --name budget --win-console `
+  --runtime-image image `
+  --module io.github.batobad.budget/io.github.batobad.budget.Application `
+  --dest target/livraison
+```
+
+L'option `--win-console` permet d'afficher le texte dans le terminal de Windows. Lancez ensuite l'application. Sous macOS, le programme est dans `target/livraison/budget.app/Contents/MacOS/budget`.
+
+**Linux :**
 
 ```bash
 target/livraison/budget/bin/budget
+```
+
+**Windows (PowerShell) :**
+
+```powershell
+target/livraison/budget/budget.exe
 ```
 
 Le début du résultat :
@@ -317,8 +356,6 @@ Le début du résultat :
 Rapport de budget demandé par la direction
   D001 Achat chez TechPro : 4 800,00 €
 ```
-
-Sous Windows, le programme est `target\livraison\budget\budget.exe`. Ajoutez l'option `--win-console` à `jpackage`, sinon rien ne s'affiche dans le terminal. Sous macOS, il est dans `target/livraison/budget.app/Contents/MacOS/budget`.
 
 Pour un vrai installateur, remplacez `app-image` par le format voulu, par exemple `--type msi`.
 
@@ -367,6 +404,8 @@ Si vous utilisez `TauxHttp`, lancez d'abord `jwebserver`, comme au module 7. Sup
 <details>
 <summary>Solution</summary>
 
+**Linux et macOS :**
+
 ```bash
 jlink -p budget-java8/target/classes --add-modules io.github.batobad.budget \
   --launcher budget=io.github.batobad.budget/io.github.batobad.budget.Application \
@@ -377,6 +416,20 @@ jlink -p budget-java8/target/classes --add-modules io.github.batobad.budget,jdk.
   --output image/avec-langues
 image/sans-langues/bin/budget XOF
 image/avec-langues/bin/budget XOF
+```
+
+**Windows (PowerShell) :**
+
+```powershell
+jlink -p budget-java8/target/classes --add-modules io.github.batobad.budget `
+  --launcher budget=io.github.batobad.budget/io.github.batobad.budget.Application `
+  --output image/sans-langues
+jlink -p budget-java8/target/classes --add-modules "io.github.batobad.budget,jdk.localedata" `
+  --include-locales fr `
+  --launcher budget=io.github.batobad.budget/io.github.batobad.budget.Application `
+  --output image/avec-langues
+image/sans-langues/bin/budget.bat XOF
+image/avec-langues/bin/budget.bat XOF
 ```
 
 La première écrit `F CFA 3,148,594`, la seconde `3 148 594 F CFA`.
