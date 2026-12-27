@@ -185,7 +185,7 @@ public class Budgets {
 
     void main() {
         Budget budget = new Budget("RH", 2000);
-        IO.println("Reste : " + budget.reste(1200) + " EUR");
+        IO.println("Reste : " + budget.reste(1200));
 
         try {
             new Budget("Commercial", -500);
@@ -203,7 +203,7 @@ java cours/module-03/src/io/github/batobad/module03/Budgets.java
 ```
 
 ```text
-Reste : 800 EUR
+Reste : 800
 Refusé : Le plafond doit être positif
 ```
 
@@ -241,7 +241,7 @@ public class Rapports {
 
     void main() {
         List<String> lignes = new ArrayList<>();
-        lignes.add("Écrans : 1500 EUR");
+        lignes.add("Écrans : 1500");
 
         Rapport rapport = new Rapport("Informatique", lignes);
         lignes.add("Ligne ajoutée après coup");
@@ -258,7 +258,7 @@ java cours/module-03/src/io/github/batobad/module03/Rapports.java
 ```
 
 ```text
-[Écrans : 1500 EUR]
+[Écrans : 1500]
 ```
 
 La ligne ajoutée après coup n'apparaît pas : `List.copyOf` a créé une copie que personne ne peut modifier. Sans cette copie, le rapport aurait changé.
@@ -334,7 +334,7 @@ public class Paiements {
             IO.println(paiement);
             total += paiement.montant();
         }
-        IO.println("Total : " + total + " EUR");
+        IO.println("Total : " + total);
     }
 }
 ```
@@ -351,7 +351,7 @@ java cours/module-03/src/io/github/batobad/module03/Paiements.java
 Carte[montant=120, titulaire=Awa Diallo]
 Virement[montant=4800, banque=Banque du Sud]
 Especes[montant=35]
-Total : 4955 EUR
+Total : 4955
 ```
 
 Essayez maintenant d'ajouter un type `Cheque` dans le package `paiement`, sans l'écrire dans `permits` :
@@ -401,7 +401,7 @@ public class DepassementException extends RuntimeException {
             throw new IllegalArgumentException("Le budget n'est pas dépassé");
         }
         int depassement = depenses - plafond;
-        super(departement + " dépasse son budget de " + depassement + " EUR");
+        super(departement + " dépasse son budget de " + depassement);
     }
 }
 ```
@@ -440,7 +440,7 @@ java cours/module-03/src/io/github/batobad/module03/Depassements.java
 ```
 
 ```text
-Commercial dépasse son budget de 600 EUR
+Commercial dépasse son budget de 600
 ```
 
 Il reste une limite : avant `super(...)`, l'objet n'est pas encore construit. On ne peut donc pas lire ses champs ni appeler ses méthodes. Java le signale :

@@ -23,13 +23,13 @@ public class Flux {
                 .sorted(Comparator.comparingInt(Depense::montant).reversed())
                 .takeWhile(depense -> depense.montant() > 2000)
                 .toList();
-        IO.println(grosses.size() + " dépenses de plus de 2000 EUR");
+        IO.println(grosses.size() + " dépenses de plus de 2000");
 
         String bilan = depenses.stream()
                 .collect(Collectors.teeing(
                         Collectors.counting(),
                         Collectors.summingInt(Depense::montant),
-                        (nombre, total) -> nombre + " dépenses, " + total + " EUR"));
+                        (nombre, total) -> nombre + " dépenses, " + total));
         IO.println(bilan);
     }
 }

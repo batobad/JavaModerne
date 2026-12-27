@@ -26,6 +26,6 @@ public class Depense {
 
     @Override
     public String toString() {
-        return libelle + " (" + montant + " EUR)";
+        return libelle + " (" + montant + ")";
     }
 }

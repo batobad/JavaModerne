@@ -12,11 +12,11 @@ public class Recherche {
 
     void main() {
         chercher("Écrans").ifPresentOrElse(
-                depense -> IO.println("Trouvé : " + depense.montant() + " EUR"),
+                depense -> IO.println("Trouvé : " + depense.montant()),
                 () -> IO.println("Rien trouvé"));
 
         chercher("Bureau").ifPresentOrElse(
-                depense -> IO.println("Trouvé : " + depense.montant() + " EUR"),
+                depense -> IO.println("Trouvé : " + depense.montant()),
                 () -> IO.println("Rien trouvé"));
 
         Depense choix = chercher("Bureau")

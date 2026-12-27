@@ -19,6 +19,6 @@ public class Paiements {
             IO.println(paiement);
             total += paiement.montant();
         }
-        IO.println("Total : " + total + " EUR");
+        IO.println("Total : " + total);
     }
 }

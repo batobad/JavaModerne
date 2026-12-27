@@ -17,7 +17,7 @@ public class Descriptions {
         return switch (paiement) {
             case Carte carte -> "Carte de " + carte.titulaire();
             case Virement virement -> "Virement depuis " + virement.banque();
-            case Especes especes -> "Espèces : " + especes.montant() + " EUR";
+            case Especes especes -> "Espèces : " + especes.montant();
         };
     }
 }

@@ -6,7 +6,7 @@ public class Budgets {
 
     void main() {
         Budget budget = new Budget("RH", 2000);
-        IO.println("Reste : " + budget.reste(1200) + " EUR");
+        IO.println("Reste : " + budget.reste(1200));
 
         try {
             new Budget("Commercial", -500);

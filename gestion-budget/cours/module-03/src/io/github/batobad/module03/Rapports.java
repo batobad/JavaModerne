@@ -8,7 +8,7 @@ public class Rapports {
 
     void main() {
         List<String> lignes = new ArrayList<>();
-        lignes.add("Écrans : 1500 EUR");
+        lignes.add("Écrans : 1500");
 
         Rapport rapport = new Rapport("Informatique", lignes);
         lignes.add("Ligne ajoutée après coup");

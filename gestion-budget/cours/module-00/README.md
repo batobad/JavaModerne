@@ -24,7 +24,8 @@ io/github/batobad/module00
 ├── donnees
 │   └── Donnees.java                       la liste des dépenses
 └── modele
-    └── Depense.java                       une dépense
+    ├── Depense.java                       une dépense
+    └── Monnaie.java                       une devise, pour la partie 11
 ```
 
 ## 1. Les données
@@ -38,6 +39,8 @@ Tous les exemples utilisent les cinq mêmes dépenses :
 | Écrans | Informatique | 1500 |
 | Brochures | Commercial | 780 |
 | Forum emploi | RH | 120 |
+
+Les montants sont donnés sans devise, pour que chacun s'y retrouve. La partie 11 affiche ce budget en euros, en francs CFA et en dollars.
 
 **Fichier 1, une dépense : `modele/Depense.java`**
 
@@ -70,7 +73,7 @@ public class Depense {
 
     @Override
     public String toString() {
-        return libelle + " (" + montant + " EUR)";
+        return libelle + " (" + montant + ")";
     }
 }
 ```
@@ -99,7 +102,7 @@ public class Donnees {
 
 ## 2. D'abord, la lambda
 
-Les streams reçoivent souvent une petite action à appliquer : « le montant dépasse-t-il 1 000 EUR ? ». Avant Java 8, il fallait créer une classe pour l'écrire. Une **lambda** l'écrit en une ligne.
+Les streams reçoivent souvent une petite action à appliquer : « le montant dépasse-t-il 1 000 ? ». Avant Java 8, il fallait créer une classe pour l'écrire. Une **lambda** l'écrit en une ligne.
 
 **Le programme : `Lambdas.java`**
 
@@ -184,7 +187,7 @@ Il y a toujours trois étapes :
 
 ## 4. Garder certains éléments : `filter`
 
-On veut les dépenses de plus de 1 000 EUR.
+On veut les dépenses de plus de 1 000.
 
 **Le programme : `Filtrer.java`**
 
@@ -228,8 +231,8 @@ java cours/module-00/src/io/github/batobad/module00/Filtrer.java
 ```
 
 ```text
-Avant : [Ordinateurs (4800 EUR), Salon (6200 EUR), Écrans (1500 EUR)]
-Après : [Ordinateurs (4800 EUR), Salon (6200 EUR), Écrans (1500 EUR)]
+Avant : [Ordinateurs (4800), Salon (6200), Écrans (1500)]
+Après : [Ordinateurs (4800), Salon (6200), Écrans (1500)]
 ```
 
 **Ce qui change :** dans la boucle, on crée une liste vide, on parcourt, on teste, puis on ajoute. Dans le stream, on dit seulement ce qu'on garde. `collect(Collectors.toList())` range le résultat dans une liste.
@@ -384,8 +387,8 @@ java cours/module-00/src/io/github/batobad/module00/Trier.java
 ```
 
 ```text
-Avant : [Forum emploi (120 EUR), Brochures (780 EUR)]
-Après : [Forum emploi (120 EUR), Brochures (780 EUR)]
+Avant : [Forum emploi (120), Brochures (780)]
+Après : [Forum emploi (120), Brochures (780)]
 ```
 
 **Ce qui change :** avant, il fallait copier la liste pour ne pas la modifier, puis écrire une classe de comparaison. Avec le stream, `sorted` ne touche pas à la liste de départ.
@@ -508,7 +511,7 @@ Après : {Commercial=6980, Informatique=6300, RH=120}
 
 ## 10. Enchaîner les opérations
 
-On veut les libellés des dépenses de plus de 1 000 EUR, en majuscules, triés et séparés par des virgules.
+On veut les libellés des dépenses de plus de 1 000, en majuscules, triés et séparés par des virgules.
 
 **Le programme : `Enchainer.java`**
 
@@ -562,7 +565,102 @@ Après : ORDINATEURS, SALON, ÉCRANS
 
 Le stream se lit comme la demande : garder, transformer, trier, réunir. Chaque ligne fait une seule chose.
 
-## 11. Alors, qu'est-ce que ça change vraiment ?
+## 11. Afficher le budget dans sa devise
+
+Une entreprise de Dakar compte en francs CFA, une entreprise de Paris en euros. Le budget est le même : seul l'affichage change. La devise devient donc un **paramètre**.
+
+Ici, on considère que les montants de départ sont en euros. Il n'y a pas d'avant et d'après : ce programme réutilise `filter`, `map` et `joining`.
+
+**Fichier 1, la devise : `modele/Monnaie.java`**
+
+```java
+package io.github.batobad.module00.modele;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.text.NumberFormat;
+import java.util.Currency;
+import java.util.Locale;
+
+public class Monnaie {
+
+    private final Currency devise;
+    private final BigDecimal valeurDUnEuro;
+    private final Locale pays;
+
+    public Monnaie(String code, String valeurDUnEuro, String pays) {
+        this.devise = Currency.getInstance(code);
+        this.valeurDUnEuro = new BigDecimal(valeurDUnEuro);
+        this.pays = Locale.forLanguageTag(pays);
+    }
+
+    public String formater(int euros) {
+        int decimales = devise.getDefaultFractionDigits();
+        BigDecimal montant = BigDecimal.valueOf(euros)
+                .multiply(valeurDUnEuro)
+                .setScale(decimales, RoundingMode.HALF_UP);
+
+        NumberFormat format = NumberFormat.getCurrencyInstance(pays);
+        format.setCurrency(devise);
+        format.setMinimumFractionDigits(decimales);
+        format.setMaximumFractionDigits(decimales);
+        return format.format(montant);
+    }
+}
+```
+
+- `Currency` représente une devise. Son code a trois lettres : `EUR`, `XOF` pour le franc CFA d'Afrique de l'Ouest, `USD` pour le dollar.
+- `Locale` représente une langue et un pays. `fr-SN` veut dire « français, Sénégal ».
+- `NumberFormat` écrit le montant selon les habitudes du pays : place du symbole, séparateur des milliers, virgule ou point.
+- `getDefaultFractionDigits()` donne le nombre de décimales : 2 pour l'euro, 0 pour le franc CFA.
+- `BigDecimal` calcule sans erreur d'arrondi cachée. On l'utilise toujours pour de l'argent.
+
+**Fichier 2, le programme : `Devises.java`**
+
+```java
+package io.github.batobad.module00;
+
+import io.github.batobad.module00.donnees.Donnees;
+import io.github.batobad.module00.modele.Depense;
+import io.github.batobad.module00.modele.Monnaie;
+import java.util.List;
+import java.util.stream.Collectors;
+
+public class Devises {
+
+    public static void main(String[] args) {
+        List<Depense> depenses = Donnees.depenses();
+        System.out.println("France     : " + afficher(depenses, new Monnaie("EUR", "1", "fr-FR")));
+        System.out.println("Sénégal    : " + afficher(depenses, new Monnaie("XOF", "655.957", "fr-SN")));
+        System.out.println("États-Unis : " + afficher(depenses, new Monnaie("USD", "1.11", "en-US")));
+    }
+
+    static String afficher(List<Depense> depenses, Monnaie monnaie) {
+        return depenses.stream()
+                .filter(depense -> depense.getMontant() > 1000)
+                .map(depense -> monnaie.formater(depense.getMontant()))
+                .collect(Collectors.joining(" | "));
+    }
+}
+```
+
+La méthode `afficher` ne connaît pas la devise. Elle la reçoit en paramètre, dans `monnaie`. Pour une autre devise, il suffit de lui donner une autre `Monnaie`.
+
+```bash
+java cours/module-00/src/io/github/batobad/module00/Devises.java
+```
+
+```text
+France     : 4 800,00 € | 6 200,00 € | 1 500,00 €
+Sénégal    : 3 148 594 F CFA | 4 066 933 F CFA | 983 936 F CFA
+États-Unis : $5,328.00 | $6,882.00 | $1,665.00
+```
+
+Un euro vaut toujours 655,957 francs CFA : c'est un taux fixe. Le taux du dollar est fictif.
+
+**Essayez :** ajoutez une ligne pour votre pays, avec son code de devise et un taux de votre choix.
+
+## 12. Alors, qu'est-ce que ça change vraiment ?
 
 | | Avec une boucle | Avec un stream |
 | --- | --- | --- |
@@ -592,7 +690,7 @@ Il faut rouvrir un stream avec `liste.stream()`.
 
 **Oublier de demander le résultat.** `depenses.stream().filter(...)` seul ne fait rien. Il faut terminer par `collect`, `sum`, `findFirst`, etc.
 
-## 12. Aide-mémoire
+## 13. Aide-mémoire
 
 | Je veux | J'utilise |
 | --- | --- |
@@ -610,7 +708,7 @@ Il faut rouvrir un stream avec `liste.stream()`.
 | Réunir des textes | `collect(Collectors.joining(", "))` |
 | Regrouper | `collect(Collectors.groupingBy(...))` |
 
-## 13. À vous de jouer
+## 14. À vous de jouer
 
 ### Exercice 1 : s'échauffer
 
@@ -689,7 +787,7 @@ public List<Depense> lire(InputStream source) throws IOException {
 
 ### Exercice 3 : additionner par département
 
-Dans `Rapports`, réécrivez `totalParDepartement` avec un stream. La méthode reçoit une table : `montants.entrySet().stream()` donne un stream de paires. `getKey()` donne la dépense, et `getValue()` son montant en euros.
+Dans `Rapports`, réécrivez `totalParDepartement` avec un stream. La méthode reçoit une table : `montants.entrySet().stream()` donne un stream de paires. `getKey()` donne la dépense, et `getValue()` son montant converti en euros.
 
 <details>
 <summary>Solution</summary>
@@ -710,7 +808,7 @@ public Map<String, BigDecimal> totalParDepartement(Map<Depense, BigDecimal> mont
 
 </details>
 
-## 14. Vérifier ses acquis
+## 15. Vérifier ses acquis
 
 1. Que signifie `depense -> depense.getMontant()` ?
 2. Quelle est la différence entre `filter` et `map` ?

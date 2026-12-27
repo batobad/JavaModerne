@@ -15,6 +15,8 @@ public class TauxSimules implements ServiceTaux {
         taux.put("EUR", BigDecimal.ONE);
         taux.put("USD", new BigDecimal("0.90"));
         taux.put("GBP", new BigDecimal("1.20"));
+        // Parité fixe : 1 euro vaut 655,957 francs CFA.
+        taux.put("XOF", new BigDecimal("0.00152449017"));
         TAUX = Collections.unmodifiableMap(taux);
     }
 

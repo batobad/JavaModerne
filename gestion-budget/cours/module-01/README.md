@@ -81,7 +81,7 @@ package io.github.batobad.module01;
 public class Facture {
 
     public static void main(String[] args) {
-        System.out.println("Total : " + Calcul.total(1200, 4) + " EUR");
+        System.out.println("Total : " + Calcul.total(1200, 4));
     }
 }
 ```
@@ -95,7 +95,7 @@ java cours/module-01/src/io/github/batobad/module01/Facture.java
 ```
 
 ```text
-Total : 4800 EUR
+Total : 4800
 ```
 
 **À retenir :** ce mode convient aux scripts et aux essais. Une application livrée garde un outil de construction comme Maven.
@@ -330,7 +330,7 @@ Solution : [Depenses.java](Depenses.java)
 Dans la classe `Application` de `budget-java8` :
 
 1. remplacez tous les imports par `import module java.base;` ;
-2. transformez `public static void main(String[] args)` en `void main()` ;
+2. transformez `public static void main(String[] args)` en `void main(String[] args)`. On garde `args`, car il contient la devise choisie ;
 3. remplacez `System.out.println` par `IO.println`, et `System.out.print` par `IO.print`.
 
 Lancez `mvn verify`, puis l'application. L'affichage doit être le même qu'avant.

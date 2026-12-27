@@ -10,7 +10,9 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Currency;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -87,5 +89,20 @@ class BudgetTest {
     void produitDuJson() {
         assertEquals("{\n  \"departement\": \"RH\",\n  \"total\": 1200.00,\n  \"budget\": 2000\n}\n",
                 rapports.enJson("RH", new BigDecimal("1200.00"), new BigDecimal("2000")));
+    }
+
+    @Test
+    void afficheLeMemeBudgetDansPlusieursDevises() {
+        BigDecimal budget = new BigDecimal("12000");
+        assertEquals("12 000,00 €", afficher("EUR", budget));
+        assertEquals("7 871 484 F CFA", afficher("XOF", budget));
+        assertEquals("13 333,33 $US", afficher("USD", budget));
+    }
+
+    private String afficher(String code, BigDecimal euros) {
+        BigDecimal taux = new TauxSimules(0).tauxVersEuro(code);
+        String texte = new Monnaie(Currency.getInstance(code), taux, Locale.FRANCE).formater(euros);
+        // NumberFormat utilise des espaces insécables : on les remplace pour comparer.
+        return texte.replace('\u202f', ' ').replace('\u00a0', ' ');
     }
 }

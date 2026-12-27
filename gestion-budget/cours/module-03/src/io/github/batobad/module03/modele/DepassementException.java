@@ -7,6 +7,6 @@ public class DepassementException extends RuntimeException {
             throw new IllegalArgumentException("Le budget n'est pas dépassé");
         }
         int depassement = depenses - plafond;
-        super(departement + " dépasse son budget de " + depassement + " EUR");
+        super(departement + " dépasse son budget de " + depassement);
     }
 }

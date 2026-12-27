@@ -132,11 +132,11 @@ public class Recherche {
 
     void main() {
         chercher("Écrans").ifPresentOrElse(
-                depense -> IO.println("Trouvé : " + depense.montant() + " EUR"),
+                depense -> IO.println("Trouvé : " + depense.montant()),
                 () -> IO.println("Rien trouvé"));
 
         chercher("Bureau").ifPresentOrElse(
-                depense -> IO.println("Trouvé : " + depense.montant() + " EUR"),
+                depense -> IO.println("Trouvé : " + depense.montant()),
                 () -> IO.println("Rien trouvé"));
 
         Depense choix = chercher("Bureau")
@@ -164,7 +164,7 @@ java cours/module-05/src/io/github/batobad/module05/Recherche.java
 ```
 
 ```text
-Trouvé : 1500 EUR
+Trouvé : 1500
 Rien trouvé
 Brochures
 ```
@@ -209,20 +209,20 @@ public class Flux {
                 .sorted(Comparator.comparingInt(Depense::montant).reversed())
                 .takeWhile(depense -> depense.montant() > 2000)
                 .toList();
-        IO.println(grosses.size() + " dépenses de plus de 2000 EUR");
+        IO.println(grosses.size() + " dépenses de plus de 2000");
 
         String bilan = depenses.stream()
                 .collect(Collectors.teeing(
                         Collectors.counting(),
                         Collectors.summingInt(Depense::montant),
-                        (nombre, total) -> nombre + " dépenses, " + total + " EUR"));
+                        (nombre, total) -> nombre + " dépenses, " + total));
         IO.println(bilan);
     }
 }
 ```
 
 - `toList()` remplace `collect(Collectors.toList())`. La liste obtenue ne peut pas être modifiée.
-- `takeWhile(...)` garde les éléments tant que la condition est vraie, puis s'arrête. Ici, le stream est trié du plus grand au plus petit, donc il s'arrête à la première dépense de 2 000 EUR ou moins.
+- `takeWhile(...)` garde les éléments tant que la condition est vraie, puis s'arrête. Ici, le stream est trié du plus grand au plus petit, donc il s'arrête à la première dépense de 2 000 ou moins.
 - `teeing(...)` fait deux calculs en un seul passage, puis réunit les résultats. Ici, il compte les dépenses et additionne les montants.
 
 Depuis le dossier `gestion-budget` :
@@ -233,8 +233,8 @@ java cours/module-05/src/io/github/batobad/module05/Flux.java
 
 ```text
 [Ordinateurs, Salon, Écrans, Brochures]
-2 dépenses de plus de 2000 EUR
-4 dépenses, 13280 EUR
+2 dépenses de plus de 2000
+4 dépenses, 13280
 ```
 
 | Méthode | Depuis | Utilité |

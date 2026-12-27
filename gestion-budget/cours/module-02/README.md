@@ -396,7 +396,7 @@ La Javadoc est la documentation écrite dans le code. Jusqu'ici, sa mise en form
 /**
  * Calcule le total des dépenses.
  * <ul>
- *   <li>Les montants sont en euros.</li>
+ *   <li>Les montants sont dans la même devise.</li>
  *   <li>Une liste vide donne {@code 0}.</li>
  * </ul>
  */
@@ -407,11 +407,11 @@ Avec trois barres obliques, elle s'écrit en Markdown :
 ```java
 /// Calcule le total des dépenses.
 ///
-/// - Les montants sont en euros.
+/// - Les montants sont dans la même devise.
 /// - Une liste vide donne `0`.
 ///
 /// @param montants les montants à additionner
-/// @return le total en euros
+/// @return le total, dans cette devise
 ```
 
 Les étiquettes comme `@param` et `@return` ne changent pas.

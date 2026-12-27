@@ -10,7 +10,9 @@ public record TauxSimules(Duration attente) implements ServiceTaux {
     private static final Map<String, BigDecimal> TAUX = Map.of(
             "EUR", BigDecimal.ONE,
             "USD", new BigDecimal("0.90"),
-            "GBP", new BigDecimal("1.20"));
+            "GBP", new BigDecimal("1.20"),
+            // Parité fixe : 1 euro vaut 655,957 francs CFA.
+            "XOF", new BigDecimal("0.00152449017"));
 
     @Override
     public BigDecimal tauxVersEuro(String devise) {

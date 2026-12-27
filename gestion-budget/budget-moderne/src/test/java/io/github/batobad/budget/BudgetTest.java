@@ -9,7 +9,9 @@ import java.io.InputStream;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.LocalDate;
+import java.util.Currency;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -100,5 +102,20 @@ class BudgetTest {
         var erreur = assertThrows(LigneInvalideException.class,
                 () -> new LecteurDepenses().lireLigne("x".repeat(50)));
         assertEquals("Ligne invalide (8 colonnes attendues) : " + "x".repeat(40) + "…", erreur.getMessage());
+    }
+
+    @Test
+    void afficheLeMemeBudgetDansPlusieursDevises() {
+        BigDecimal budget = new BigDecimal("12000");
+        assertEquals("12 000,00 €", afficher("EUR", budget));
+        assertEquals("7 871 484 F CFA", afficher("XOF", budget));
+        assertEquals("13 333,33 $US", afficher("USD", budget));
+    }
+
+    private String afficher(String code, BigDecimal euros) {
+        BigDecimal taux = new TauxSimules(Duration.ZERO).tauxVersEuro(code);
+        String texte = new Monnaie(Currency.getInstance(code), taux, Locale.FRANCE).formater(euros);
+        // NumberFormat utilise des espaces insécables : on les remplace pour comparer.
+        return texte.replace('\u202f', ' ').replace('\u00a0', ' ');
     }
 }

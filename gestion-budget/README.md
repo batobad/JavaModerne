@@ -5,7 +5,7 @@ Ce projet sert de fil rouge au cours JavaModerne. La même application de gestio
 - `budget-java8` : le point de départ, écrit en Java 8 ;
 - `budget-moderne` : le résultat visé, écrit en Java 25.
 
-Les deux versions lisent le même fichier de dépenses et calculent les mêmes totaux, ce que vérifient leurs tests. Les montants, les taux de change et le tarif kilométrique sont fictifs.
+Les deux versions lisent le même fichier de dépenses et calculent les mêmes totaux, ce que vérifient leurs tests. Les montants, le tarif kilométrique et les taux de change sont fictifs, sauf celui du franc CFA.
 
 ## Prérequis
 
@@ -27,6 +27,14 @@ Depuis le dossier `gestion-budget` :
 java -cp budget-java8/target/classes io.github.batobad.budget.Application
 java -cp budget-moderne/target/classes io.github.batobad.budget.Application
 ```
+
+Les montants s'affichent en euros. Pour une autre devise, ajoutez son code à la fin : `XOF` pour le franc CFA, `USD` pour le dollar ou `GBP` pour la livre.
+
+```bash
+java -cp budget-moderne/target/classes io.github.batobad.budget.Application XOF
+```
+
+Le budget est le même, converti dans la devise choisie. Le taux du franc CFA est le taux officiel, fixe : 1 euro vaut 655,957 francs CFA. Les autres taux sont fictifs.
 
 Si les accents s'affichent mal, ajoutez `-Dstdout.encoding=UTF-8` après `java`.
 

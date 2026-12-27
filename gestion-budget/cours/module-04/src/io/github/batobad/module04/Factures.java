@@ -16,9 +16,9 @@ public class Factures {
     String resumer(Facture facture) {
         return switch (facture) {
             case Facture(String fournisseur, Carte(int montant, String titulaire)) ->
-                titulaire + " a payé " + montant + " EUR à " + fournisseur;
+                titulaire + " a payé " + montant + " à " + fournisseur;
             case Facture(var fournisseur, Virement(var montant, _)) ->
-                "Virement de " + montant + " EUR à " + fournisseur;
+                "Virement de " + montant + " à " + fournisseur;
             case Facture(var fournisseur, Especes _) ->
                 "Paiement en espèces à " + fournisseur;
         };

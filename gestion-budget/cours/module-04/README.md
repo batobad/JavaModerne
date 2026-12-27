@@ -132,7 +132,7 @@ public class Descriptions {
         return switch (paiement) {
             case Carte carte -> "Carte de " + carte.titulaire();
             case Virement virement -> "Virement depuis " + virement.banque();
-            case Especes especes -> "Espèces : " + especes.montant() + " EUR";
+            case Especes especes -> "Espèces : " + especes.montant();
         };
     }
 }
@@ -147,7 +147,7 @@ java cours/module-04/src/io/github/batobad/module04/Descriptions.java
 ```text
 Carte de Awa Diallo
 Virement depuis Banque du Sud
-Espèces : 35 EUR
+Espèces : 35
 ```
 
 Il n'y a pas de `default`. L'interface `Paiement` est scellée, donc le compilateur connaît tous les types possibles et vérifie qu'ils sont tous traités.
@@ -210,7 +210,7 @@ public class Frais {
 Cas par cas :
 
 - `case null -> 0;` traite l'absence de paiement. Sans ce cas, le `switch` lancerait une `NullPointerException`.
-- `case Carte carte when carte.montant() > 1000` ne s'applique qu'aux cartes de plus de 1 000 EUR.
+- `case Carte carte when carte.montant() > 1000` ne s'applique qu'aux paiements par carte de plus de 1 000.
 - `case Carte _ -> 1;` traite toutes les autres cartes. Le `_` du module 2 indique qu'on n'a pas besoin de l'objet.
 
 Depuis le dossier `gestion-budget` :
@@ -272,9 +272,9 @@ public class Factures {
     String resumer(Facture facture) {
         return switch (facture) {
             case Facture(String fournisseur, Carte(int montant, String titulaire)) ->
-                titulaire + " a payé " + montant + " EUR à " + fournisseur;
+                titulaire + " a payé " + montant + " à " + fournisseur;
             case Facture(var fournisseur, Virement(var montant, _)) ->
-                "Virement de " + montant + " EUR à " + fournisseur;
+                "Virement de " + montant + " à " + fournisseur;
             case Facture(var fournisseur, Especes _) ->
                 "Paiement en espèces à " + fournisseur;
         };
@@ -297,8 +297,8 @@ java cours/module-04/src/io/github/batobad/module04/Factures.java
 ```
 
 ```text
-Luc Martin a payé 1500 EUR à TechPro
-Virement de 6200 EUR à ExpoSud
+Luc Martin a payé 1500 à TechPro
+Virement de 6200 à ExpoSud
 Paiement en espèces à ImprimPlus
 ```
 

@@ -7,7 +7,8 @@
 - éviter les accents abîmés ;
 - appeler un service web avec `HttpClient` ;
 - lancer un petit serveur web pour vos tests ;
-- tirer des nombres au hasard, et refaire le même tirage.
+- tirer des nombres au hasard, et refaire le même tirage ;
+- afficher un montant dans la devise de chaque lecteur.
 
 **Avant de commencer :** faites le [module 6](../module-06/README.md).
 
@@ -16,9 +17,11 @@ Tout le code est dans [le dossier src](src/io/github/batobad/module07) :
 ```text
 cours/module-07
 ├── src/io/github/batobad/module07
-│   └── Textes.java, PremierAppel.java, etc.   les programmes
+│   ├── Textes.java, PremierAppel.java, etc.   les programmes
+│   └── modele
+│       └── Monnaie.java                       une devise et son taux
 └── taux
-    └── USD.txt, GBP.txt, EUR.txt              un taux de change par fichier
+    └── USD.txt, GBP.txt, etc.                 un taux de change par fichier
 ```
 
 ## 1. Le problème de départ
@@ -469,7 +472,100 @@ Même graine, même nombre ? true
 > [!IMPORTANT]
 > N'utilisez pas ces générateurs pour un mot de passe ou un code secret : on peut deviner la suite. Utilisez `SecureRandom`, du package `java.security`.
 
-## 10. À vous de jouer
+## 10. Afficher un montant dans la devise du lecteur
+
+`NumberFormat`, `Currency` et `Locale` existent depuis longtemps. Deux nouveautés les rendent plus pratiques : `Locale.of` (Java 19) et l'écriture courte des nombres (Java 12).
+
+Le [module 0](../module-00/README.md) montre déjà le même budget en plusieurs devises, en Java 8. Voici la version moderne, avec un record.
+
+**Fichier 1, la devise : `modele/Monnaie.java`**
+
+```java
+package io.github.batobad.module07.modele;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.text.NumberFormat;
+import java.util.Currency;
+import java.util.Locale;
+
+public record Monnaie(Currency devise, BigDecimal valeurDUnEuro, Locale pays) {
+
+    public String formater(BigDecimal euros) {
+        int decimales = devise.getDefaultFractionDigits();
+        BigDecimal montant = euros.multiply(valeurDUnEuro).setScale(decimales, RoundingMode.HALF_UP);
+
+        NumberFormat format = NumberFormat.getCurrencyInstance(pays);
+        format.setCurrency(devise);
+        format.setMinimumFractionDigits(decimales);
+        format.setMaximumFractionDigits(decimales);
+        return format.format(montant);
+    }
+}
+```
+
+**Fichier 2, le programme : `Montants.java`**
+
+```java
+package io.github.batobad.module07;
+
+import io.github.batobad.module07.modele.Monnaie;
+import java.math.BigDecimal;
+import java.text.NumberFormat;
+import java.util.Currency;
+import java.util.List;
+import java.util.Locale;
+
+public class Montants {
+
+    void main() {
+        BigDecimal budget = new BigDecimal("12000");
+
+        List<Monnaie> monnaies = List.of(
+                new Monnaie(Currency.getInstance("EUR"), new BigDecimal("1"), Locale.of("fr", "FR")),
+                new Monnaie(Currency.getInstance("XOF"), new BigDecimal("655.957"), Locale.of("fr", "SN")),
+                new Monnaie(Currency.getInstance("USD"), new BigDecimal("1.11"), Locale.of("en", "US")));
+
+        for (Monnaie monnaie : monnaies) {
+            IO.println(monnaie.pays().getDisplayCountry(Locale.FRENCH) + " : " + monnaie.formater(budget));
+        }
+
+        NumberFormat court = NumberFormat.getCompactNumberInstance(Locale.FRENCH, NumberFormat.Style.LONG);
+        court.setMaximumFractionDigits(1);
+        IO.println("Version courte : " + court.format(7_871_484));
+    }
+}
+```
+
+- `Locale.of("fr", "SN")` remplace `new Locale("fr", "SN")`, déconseillé depuis Java 19.
+- `getCompactNumberInstance` écrit un grand nombre en version courte, pratique pour un titre ou un graphique.
+
+```bash
+java cours/module-07/src/io/github/batobad/module07/Montants.java
+```
+
+```text
+France : 12 000,00 €
+Sénégal : 7 871 484 F CFA
+États-Unis : $13,320.00
+Version courte : 7,9 millions
+```
+
+> [!IMPORTANT]
+> `setCurrency` change le symbole, mais **pas** le nombre de décimales. Sans les deux lignes `setMinimumFractionDigits` et `setMaximumFractionDigits`, un montant en francs CFA peut s'afficher avec des centimes, qui n'existent pas dans cette devise.
+
+**Deux autres pièges :**
+
+- `NumberFormat` écrit des espaces insécables. Dans un test, `"12 000,00 €"` tapé au clavier peut donc être différent du résultat, même s'il a l'air identique.
+- Calculez dans une seule devise, puis convertissez à la fin. Si l'on additionne des montants déjà arrondis, le total peut différer d'une unité.
+
+Dans l'application de budget, la devise est aussi un paramètre. Après `mvn verify`, essayez :
+
+```bash
+java -cp budget-moderne/target/classes io.github.batobad.budget.Application XOF
+```
+
+## 11. À vous de jouer
 
 Les exercices 2 et 3 se font dans `budget-java8`, réglé sur Java 25 depuis le module 1.
 
@@ -516,7 +612,8 @@ public class Nettoyage {
 Ajoutez les imports `java.nio.file.Files` et `java.nio.file.Path`. Remplacez ensuite la dernière instruction de la méthode `main` par :
 
 ```java
-String json = rapports.enJson("Informatique", totaux.get("Informatique"), budgets.get("Informatique"));
+String json = rapports.enJson("Informatique",
+        monnaie.convertir(totaux.get("Informatique")), monnaie.convertir(budgets.get("Informatique")));
 System.out.print(json);
 Files.writeString(Path.of("rapport.json"), json);
 ```
@@ -541,7 +638,7 @@ mvn verify
 java -cp budget-java8/target/classes io.github.batobad.budget.Application
 ```
 
-Les totaux doivent être les mêmes qu'avant, car les taux sont identiques.
+Les totaux doivent être les mêmes qu'avant, car les taux sont identiques. Essayez aussi en francs CFA, en ajoutant `XOF` à la fin de la commande `java`.
 
 <details>
 <summary>Indice</summary>
@@ -602,7 +699,7 @@ Dans `budget-moderne`, il faudrait aussi ajouter `requires java.net.http;` au fi
 
 </details>
 
-## 11. Vérifier ses acquis
+## 12. Vérifier ses acquis
 
 1. Quelle est la différence entre `isEmpty` et `isBlank` ?
 2. Pourquoi ne pas lire un très gros fichier avec `readString` ?
@@ -610,6 +707,7 @@ Dans `budget-moderne`, il faudrait aussi ajouter `requires java.net.http;` au fi
 4. `HttpClient` lance-t-il une exception pour un code 404 ?
 5. À quoi sert `timeout` ?
 6. Quel générateur choisir pour créer un mot de passe ?
+7. `setCurrency` adapte-t-il le nombre de décimales ?
 
 <details>
 <summary>Réponses</summary>
@@ -620,6 +718,7 @@ Dans `budget-moderne`, il faudrait aussi ajouter `requires java.net.http;` au fi
 4. Non. Il faut vérifier `statusCode()`.
 5. À limiter l'attente si le serveur ne répond pas.
 6. `SecureRandom`.
+7. Non. Il faut le régler soi-même, par exemple à 0 pour le franc CFA.
 
 </details>
 
