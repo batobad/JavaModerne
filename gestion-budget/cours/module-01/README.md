@@ -194,6 +194,8 @@ public class Echeance {
 }
 ```
 
+**Pourquoi `fr.javamoderne` ?** Par convention, un package commence par un nom de domaine écrit à l'envers, comme `com.google` ou `org.apache`. Deux entreprises évitent ainsi d'utiliser le même nom. Ici, `fr.javamoderne` est le nom choisi pour ce cours. Dans vos projets, utilisez le domaine de votre entreprise ou, par exemple, `io.github` suivi de votre identifiant GitHub.
+
 L'ordre est toujours le même : le package, puis les imports, puis la classe. Le contenu de `main` n'a pas changé, mais les imports sont maintenant obligatoires.
 
 ```bash

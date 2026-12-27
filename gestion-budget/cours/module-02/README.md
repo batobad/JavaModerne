@@ -485,3 +485,5 @@ Dans `Application`, trouvez trois variables où `var` rend la ligne plus claire.
 - [JEP 358 : messages `NullPointerException` détaillés](https://openjdk.org/jeps/358)
 - [JEP 456 : variables et patterns anonymes](https://openjdk.org/jeps/456)
 - [JEP 467 : Javadoc en Markdown](https://openjdk.org/jeps/467)
+
+**Module suivant :** [modéliser les données](../module-03/README.md)

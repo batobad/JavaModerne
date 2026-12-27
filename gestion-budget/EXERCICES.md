@@ -18,11 +18,7 @@ Le cours et les trois exercices sont dans [cours/module-02](cours/module-02/READ
 
 ## Module 3 : modéliser les données
 
-1. Transformez `Depense` en interface scellée.
-2. Transformez `Achat`, `Abonnement` et `NoteDeFrais` en records qui valident leurs champs.
-3. Créez `LigneInvalideException`, qui prépare son message avant d'appeler `super(...)`.
-
-Solution : `Depense`, `Achat`, `Abonnement`, `NoteDeFrais`, `LigneInvalideException`
+Le cours et les trois exercices sont dans [cours/module-03](cours/module-03/README.md).
 
 ## Module 4 : pattern matching
 
