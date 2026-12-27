@@ -30,11 +30,7 @@ Le cours et les trois exercices sont dans [cours/module-05](cours/module-05/READ
 
 ## Module 6 : concurrence moderne
 
-1. Dans `Convertisseur`, remplacez le pool de quatre threads par un thread virtuel par dépense.
-2. Mesurez la durée de la conversion avec 1 000 dépenses, avant et après.
-3. Partagez le nom du demandeur du rapport avec un `ScopedValue`.
-
-Solution des parties 1 et 3 : `Convertisseur`, `Rapports.entete`, `Application`
+Le cours et les trois exercices sont dans [cours/module-06](cours/module-06/README.md).
 
 ## Module 7 : API du quotidien
 

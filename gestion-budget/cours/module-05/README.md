@@ -466,3 +466,5 @@ Solution : `moyennesGlissantes` dans [Rapports](../../budget-moderne/src/main/ja
 - [JEP 269 : créer des collections avec `of`](https://openjdk.org/jeps/269)
 - [JEP 431 : collections séquencées](https://openjdk.org/jeps/431)
 - [JEP 485 : Stream Gatherers](https://openjdk.org/jeps/485)
+
+**Module suivant :** [concurrence moderne](../module-06/README.md)
