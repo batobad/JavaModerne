@@ -9,6 +9,8 @@
 - importer un module entier en une ligne ;
 - choisir une version de Java et essayer une fonctionnalité en preview.
 
+**Vous débutez avec les streams ?** Le [module 0](../module-00/README.md) en explique les bases. Il sera utile à partir du module 5.
+
 **Avant de commencer :** la commande `java -version` doit afficher une version 25. Pour l'exercice, il faut aussi Maven.
 
 ## 1. Le problème de départ

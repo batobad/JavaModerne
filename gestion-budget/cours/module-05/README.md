@@ -8,7 +8,7 @@
 - lire le premier et le dernier élément d'une collection ;
 - regrouper les éléments d'un stream avec les gatherers.
 
-**Avant de commencer :** faites le [module 4](../module-04/README.md). Il faut aussi connaître les bases des streams, comme `filter` et `map`. Un stream fait passer des éléments, un par un, dans une suite d'opérations.
+**Avant de commencer :** faites le [module 4](../module-04/README.md). Il faut aussi connaître les bases des streams, comme `filter` et `map`. Si ce n'est pas le cas, faites d'abord le [module 0](../module-00/README.md), qui les explique depuis le début.
 
 Tout le code est dans [le dossier src](src/io/github/batobad/module05) :
 

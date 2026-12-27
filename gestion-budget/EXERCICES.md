@@ -2,11 +2,9 @@
 
 Toutes les commandes se lancent depuis le dossier `gestion-budget`. Chaque exercice part de `budget-java8`. Après chaque changement, lancez `mvn verify` : les tests doivent rester verts. La ligne « Solution » renvoie au code de `budget-moderne` quand il existe.
 
-## Module 0 : remise à niveau Java 8
+## Module 0 : les bases des streams
 
-Dans `Rapports`, réécrivez `totalParDepartement` avec un stream et `Collectors.groupingBy`.
-
-Solution : `Rapports.totalParDepartement`
+Le cours et les trois exercices sont dans [cours/module-00](cours/module-00/README.md).
 
 ## Module 1 : prise en main de Java 25
 
