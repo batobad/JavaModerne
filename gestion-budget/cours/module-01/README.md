@@ -298,3 +298,5 @@ Lancez `mvn verify`, puis l'application. L'affichage doit être le même qu'avan
 - [JEP 511 : imports de modules](https://openjdk.org/jeps/511)
 - [JEP 458 : lancer un programme de plusieurs fichiers](https://openjdk.org/jeps/458)
 - [JEP 222 : JShell](https://openjdk.org/jeps/222)
+
+**Module suivant :** [écrire du code plus clair](../module-02/README.md)

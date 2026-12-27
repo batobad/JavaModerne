@@ -14,11 +14,7 @@ Le cours et les trois exercices sont dans [cours/module-01](cours/module-01/READ
 
 ## Module 2 : écrire du code plus clair
 
-1. Dans `LecteurDepenses`, transformez le `switch` en expression.
-2. Dans `Rapports`, écrivez le JSON avec un bloc de texte.
-3. Utilisez `var` seulement là où le type se lit déjà sur la ligne.
-
-Solution : `LecteurDepenses.lireLigne`, `Rapports.enJson`
+Le cours et les trois exercices sont dans [cours/module-02](cours/module-02/README.md).
 
 ## Module 3 : modéliser les données
 
