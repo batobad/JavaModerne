@@ -1,4 +1,4 @@
 /// Application de gestion de budget, version Java 25.
-module com.codeinfini.budget {
-    exports com.codeinfini.budget;
+module io.github.batobad.budget {
+    exports io.github.batobad.budget;
 }

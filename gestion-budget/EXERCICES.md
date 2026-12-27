@@ -52,8 +52,8 @@ Solution des parties 1 et 3 : `Convertisseur`, `Rapports.entete`, `Application`
 2. Construisez une image autonome, puis lancez-la :
 
 ```bash
-jlink -p budget-moderne/target/classes --add-modules com.codeinfini.budget \
-  --launcher budget=com.codeinfini.budget/com.codeinfini.budget.Application --output image
+jlink -p budget-moderne/target/classes --add-modules io.github.batobad.budget \
+  --launcher budget=io.github.batobad.budget/io.github.batobad.budget.Application --output image
 image/bin/budget
 ```
 
@@ -65,15 +65,15 @@ Solution de la partie 1 : `module-info.java`
 
 ```bash
 JAR=budget-moderne/target/budget-moderne-1.0-SNAPSHOT.jar
-java -XX:AOTCacheOutput=budget.aot -cp $JAR com.codeinfini.budget.Application
-time java -cp $JAR com.codeinfini.budget.Application
-time java -XX:AOTCache=budget.aot -cp $JAR com.codeinfini.budget.Application
+java -XX:AOTCacheOutput=budget.aot -cp $JAR io.github.batobad.budget.Application
+time java -cp $JAR io.github.batobad.budget.Application
+time java -XX:AOTCache=budget.aot -cp $JAR io.github.batobad.budget.Application
 ```
 
 2. Enregistrez l'exécution avec JDK Flight Recorder, puis affichez son résumé :
 
 ```bash
-java -XX:StartFlightRecording:filename=budget.jfr -cp $JAR com.codeinfini.budget.Application
+java -XX:StartFlightRecording:filename=budget.jfr -cp $JAR io.github.batobad.budget.Application
 jfr summary budget.jfr
 ```
 

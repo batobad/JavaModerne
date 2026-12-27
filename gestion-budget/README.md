@@ -24,8 +24,8 @@ mvn verify
 Depuis le dossier `gestion-budget` :
 
 ```bash
-java -cp budget-java8/target/classes com.codeinfini.budget.Application
-java -cp budget-moderne/target/classes com.codeinfini.budget.Application
+java -cp budget-java8/target/classes io.github.batobad.budget.Application
+java -cp budget-moderne/target/classes io.github.batobad.budget.Application
 ```
 
 Si les accents s'affichent mal, ajoutez `-Dstdout.encoding=UTF-8` après `java`.

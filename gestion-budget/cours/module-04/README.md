@@ -12,10 +12,10 @@
 
 *Pattern matching* se traduit par « filtrage par motif ». Un motif décrit la forme attendue d'un objet, par exemple « une carte ». Si l'objet a cette forme, Java le range dans une variable prête à l'emploi.
 
-Tout le code est dans [le dossier src](src/com/codeinfini/module04) :
+Tout le code est dans [le dossier src](src/io/github/batobad/module04) :
 
 ```text
-com/codeinfini/module04
+io/github/batobad/module04
 ├── Titulaires.java, Descriptions.java, etc.  les programmes
 ├── modele
 │   └── Facture.java                          une facture et son paiement
@@ -24,7 +24,7 @@ com/codeinfini/module04
     └── Carte.java, Virement.java, Especes.java
 ```
 
-Voici les données utilisées dans tout le module. Chaque type est dans son propre fichier du package `com.codeinfini.module04.paiement` :
+Voici les données utilisées dans tout le module. Chaque type est dans son propre fichier du package `io.github.batobad.module04.paiement` :
 
 | Type | Valeurs |
 | --- | --- |
@@ -61,11 +61,11 @@ On donne un nom à l'objet directement dans le test `instanceof`.
 **Le programme : `Titulaires.java`**
 
 ```java
-package com.codeinfini.module04;
+package io.github.batobad.module04;
 
-import com.codeinfini.module04.paiement.Carte;
-import com.codeinfini.module04.paiement.Especes;
-import com.codeinfini.module04.paiement.Paiement;
+import io.github.batobad.module04.paiement.Carte;
+import io.github.batobad.module04.paiement.Especes;
+import io.github.batobad.module04.paiement.Paiement;
 
 public class Titulaires {
 
@@ -95,7 +95,7 @@ public class Titulaires {
 Depuis le dossier `gestion-budget` :
 
 ```bash
-java cours/module-04/src/com/codeinfini/module04/Titulaires.java
+java cours/module-04/src/io/github/batobad/module04/Titulaires.java
 ```
 
 ```text
@@ -113,12 +113,12 @@ Quand il y a plusieurs types, un `switch` est plus lisible qu'une suite de `if`.
 **Le programme : `Descriptions.java`**
 
 ```java
-package com.codeinfini.module04;
+package io.github.batobad.module04;
 
-import com.codeinfini.module04.paiement.Carte;
-import com.codeinfini.module04.paiement.Especes;
-import com.codeinfini.module04.paiement.Paiement;
-import com.codeinfini.module04.paiement.Virement;
+import io.github.batobad.module04.paiement.Carte;
+import io.github.batobad.module04.paiement.Especes;
+import io.github.batobad.module04.paiement.Paiement;
+import io.github.batobad.module04.paiement.Virement;
 
 public class Descriptions {
 
@@ -141,7 +141,7 @@ public class Descriptions {
 Depuis le dossier `gestion-budget` :
 
 ```bash
-java cours/module-04/src/com/codeinfini/module04/Descriptions.java
+java cours/module-04/src/io/github/batobad/module04/Descriptions.java
 ```
 
 ```text
@@ -158,7 +158,7 @@ Il n'y a pas de `default`. L'interface `Paiement` est scellée, donc le compilat
 Faites l'essai. Créez `Cheque.java` dans le package `paiement`, puis ajoutez `Cheque` à la liste `permits` de `Paiement` :
 
 ```java
-package com.codeinfini.module04.paiement;
+package io.github.batobad.module04.paiement;
 
 public record Cheque(int montant) implements Paiement {
 }
@@ -179,12 +179,12 @@ L'entreprise paie des frais différents selon le moyen de paiement. Pour une car
 **Le programme : `Frais.java`**
 
 ```java
-package com.codeinfini.module04;
+package io.github.batobad.module04;
 
-import com.codeinfini.module04.paiement.Carte;
-import com.codeinfini.module04.paiement.Especes;
-import com.codeinfini.module04.paiement.Paiement;
-import com.codeinfini.module04.paiement.Virement;
+import io.github.batobad.module04.paiement.Carte;
+import io.github.batobad.module04.paiement.Especes;
+import io.github.batobad.module04.paiement.Paiement;
+import io.github.batobad.module04.paiement.Virement;
 
 public class Frais {
 
@@ -216,7 +216,7 @@ Cas par cas :
 Depuis le dossier `gestion-budget` :
 
 ```bash
-java cours/module-04/src/com/codeinfini/module04/Frais.java
+java cours/module-04/src/io/github/batobad/module04/Frais.java
 ```
 
 ```text
@@ -241,9 +241,9 @@ Un motif de record nomme directement les valeurs d'un record. Il fonctionne auss
 **Fichier 1, les données : `modele/Facture.java`**
 
 ```java
-package com.codeinfini.module04.modele;
+package io.github.batobad.module04.modele;
 
-import com.codeinfini.module04.paiement.Paiement;
+import io.github.batobad.module04.paiement.Paiement;
 
 public record Facture(String fournisseur, Paiement paiement) {
 }
@@ -254,12 +254,12 @@ public record Facture(String fournisseur, Paiement paiement) {
 **Fichier 2, le programme : `Factures.java`**
 
 ```java
-package com.codeinfini.module04;
+package io.github.batobad.module04;
 
-import com.codeinfini.module04.modele.Facture;
-import com.codeinfini.module04.paiement.Carte;
-import com.codeinfini.module04.paiement.Especes;
-import com.codeinfini.module04.paiement.Virement;
+import io.github.batobad.module04.modele.Facture;
+import io.github.batobad.module04.paiement.Carte;
+import io.github.batobad.module04.paiement.Especes;
+import io.github.batobad.module04.paiement.Virement;
 
 public class Factures {
 
@@ -293,7 +293,7 @@ Les autres cas montrent deux raccourcis. Avec `var`, Java trouve le type. Avec `
 Depuis le dossier `gestion-budget` :
 
 ```bash
-java cours/module-04/src/com/codeinfini/module04/Factures.java
+java cours/module-04/src/io/github/batobad/module04/Factures.java
 ```
 
 ```text
@@ -338,13 +338,13 @@ Dans `Rapports`, réécrivez `decrire` avec un `switch` :
 
 </details>
 
-Solution : `decrire` dans [Rapports](../../budget-moderne/src/main/java/com/codeinfini/budget/Rapports.java)
+Solution : `decrire` dans [Rapports](../../budget-moderne/src/main/java/io/github/batobad/budget/Rapports.java)
 
 ### Exercice 2 : réunir le calcul du montant
 
 Dans le module 3, chaque record a sa méthode `montant()`. Déplacez ce calcul dans `Depense`, dans une seule méthode `default` avec un `switch (this)`. Supprimez ensuite `montant()` des trois records.
 
-Solution : `montant` dans [Depense](../../budget-moderne/src/main/java/com/codeinfini/budget/Depense.java)
+Solution : `montant` dans [Depense](../../budget-moderne/src/main/java/io/github/batobad/budget/Depense.java)
 
 ### Exercice 3 : ajouter un type de dépense
 
@@ -359,7 +359,7 @@ L'entreprise veut suivre ses formations. Créez un record `Formation` avec un no
 1. `montant` dans `Depense`, puis `decrire` dans `Rapports`. Maven peut les signaler l'une après l'autre : corrigez la première erreur, puis relancez. Voici le record :
 
     ```java
-    package com.codeinfini.budget;
+    package io.github.batobad.budget;
 
     import java.math.BigDecimal;
     import java.time.LocalDate;
