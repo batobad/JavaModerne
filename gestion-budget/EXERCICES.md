@@ -30,11 +30,9 @@ Le cours et les trois exercices sont dans [cours/module-05](cours/module-05/READ
 
 Le cours et les trois exercices sont dans [cours/module-06](cours/module-06/README.md).
 
-## Module 7 : API du quotidien
+## Module 7 : l'API du quotidien
 
-1. Créez un dossier `taux` avec un fichier par devise, par exemple `USD.txt` qui contient `0.90`.
-2. Servez ce dossier avec `jwebserver -d "$PWD/taux" -p 8000`.
-3. Écrivez `TauxHttp`, une version de `ServiceTaux` qui lit `http://localhost:8000/USD.txt` avec `HttpClient`.
+Le cours et les trois exercices sont dans [cours/module-07](cours/module-07/README.md).
 
 ## Module 8 : modules et livraison
 

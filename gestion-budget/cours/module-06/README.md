@@ -505,3 +505,5 @@ Solution : `entete` dans [Rapports](../../budget-moderne/src/main/java/io/github
 - [JEP 491 : `synchronized` et threads virtuels](https://openjdk.org/jeps/491)
 - [JEP 506 : Scoped Values](https://openjdk.org/jeps/506)
 - [JEP 505 : concurrence structurée, cinquième preview](https://openjdk.org/jeps/505)
+
+**Module suivant :** [l'API du quotidien](../module-07/README.md)
