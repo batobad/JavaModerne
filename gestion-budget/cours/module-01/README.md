@@ -174,7 +174,7 @@ Si vous ajoutez un package à un fichier compact, Java refuse de compiler :
 error: compact source file should not have package declaration
 ```
 
-Voici `Echeance.java` sous cette forme :
+Voici `Echeance.java` transformé en classe ordinaire, avec son package :
 
 ```java
 package fr.javamoderne.module01;
@@ -200,7 +200,7 @@ L'ordre est toujours le même : le package, puis les imports, puis la classe. Le
 java cours/module-01/src/fr/javamoderne/module01/Echeance.java
 ```
 
-**Pour les professionnels :** la méthode `main` d'instance marche aussi dans une classe ordinaire. C'est ce que fait aussi [`Application`](../../budget-moderne/src/main/java/fr/javamoderne/budget/Application.java) dans `budget-moderne`.
+**Pour les professionnels :** la méthode `main` d'instance marche donc aussi dans une classe ordinaire. Vous la retrouverez dans [`Application`](../../budget-moderne/src/main/java/fr/javamoderne/budget/Application.java), dans `budget-moderne`.
 
 ## 5. Importer un module entier (Java 25)
 
