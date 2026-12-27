@@ -13,7 +13,7 @@
 **Avant de commencer :** faites le [module 1](../module-01/README.md). Ce module contient deux sortes d'exemples :
 
 - **Les petits essais tiennent dans un seul fichier, sans classe ni package.** Leur première ligne donne le nom du fichier. Copiez l'exemple dans ce fichier, puis lancez-le, par exemple avec `java TypesLocaux.java`. Les imports y sont facultatifs, mais nous les écrivons pour montrer d'où vient chaque classe.
-- **Les exemples à plusieurs fichiers sont organisés comme une vraie application.** Chaque classe a son fichier et son package. Ils sont prêts à lancer dans [le dossier src](src/fr/javamoderne/module02).
+- **Les exemples à plusieurs fichiers sont organisés comme une vraie application.** Chaque classe a son fichier et son package. Ils sont prêts à lancer dans [le dossier src](src/com/codeinfini/module02).
 
 > [!IMPORTANT]
 > Un fichier sans classe ne peut pas avoir de package : il sert seulement aux essais. Dans une application, écrivez toujours une classe dans un package. Le [module 1](../module-01/README.md#et-le-package-) explique cette règle.
@@ -148,7 +148,7 @@ Un `switch` qui donne une valeur doit prévoir tous les cas. Avec une énumérat
 **Fichier 1, l'énumération : `modele/Priorite.java`**
 
 ```java
-package fr.javamoderne.module02.modele;
+package com.codeinfini.module02.modele;
 
 public enum Priorite {
     BASSE, NORMALE, URGENTE
@@ -158,9 +158,9 @@ public enum Priorite {
 **Fichier 2, le programme : `Delais.java`**
 
 ```java
-package fr.javamoderne.module02;
+package com.codeinfini.module02;
 
-import fr.javamoderne.module02.modele.Priorite;
+import com.codeinfini.module02.modele.Priorite;
 
 public class Delais {
 
@@ -181,7 +181,7 @@ public class Delais {
 Le programme et l'énumération sont dans deux packages différents. `Delais` doit donc importer `Priorite`. Depuis le dossier `gestion-budget` :
 
 ```bash
-java cours/module-02/src/fr/javamoderne/module02/Delais.java
+java cours/module-02/src/com/codeinfini/module02/Delais.java
 ```
 
 ```text
@@ -304,7 +304,7 @@ Depuis Java 8, une interface peut contenir des méthodes `default`. Depuis Java 
 L'exemple comporte trois fichiers, car chacun a un seul rôle. Ils sont rangés dans deux packages :
 
 ```text
-fr/javamoderne/module02
+com/codeinfini/module02
 ├── Affichage.java          le programme
 └── modele
     ├── Affichable.java     l'interface
@@ -316,7 +316,7 @@ Séparer ainsi les rôles s'appelle la séparation des responsabilités, ou *sep
 **Fichier 1, l'interface : `modele/Affichable.java`**
 
 ```java
-package fr.javamoderne.module02.modele;
+package com.codeinfini.module02.modele;
 
 public interface Affichable {
 
@@ -343,7 +343,7 @@ public interface Affichable {
 **Fichier 2, la classe : `modele/Departement.java`**
 
 ```java
-package fr.javamoderne.module02.modele;
+package com.codeinfini.module02.modele;
 
 public class Departement implements Affichable {
 
@@ -359,9 +359,9 @@ public class Departement implements Affichable {
 **Fichier 3, le programme : `Affichage.java`**
 
 ```java
-package fr.javamoderne.module02;
+package com.codeinfini.module02;
 
-import fr.javamoderne.module02.modele.Departement;
+import com.codeinfini.module02.modele.Departement;
 
 public class Affichage {
 
@@ -373,12 +373,12 @@ public class Affichage {
 }
 ```
 
-Ce fichier contient seulement `main`. `Departement` est dans un autre package, `fr.javamoderne.module02.modele` : il faut l'importer. `String` et `IO` n'ont pas besoin d'import, car ils sont dans `java.lang`.
+Ce fichier contient seulement `main`. `Departement` est dans un autre package, `com.codeinfini.module02.modele` : il faut l'importer. `String` et `IO` n'ont pas besoin d'import, car ils sont dans `java.lang`.
 
 Depuis le dossier `gestion-budget` :
 
 ```bash
-java cours/module-02/src/fr/javamoderne/module02/Affichage.java
+java cours/module-02/src/com/codeinfini/module02/Affichage.java
 ```
 
 ```text
@@ -431,7 +431,7 @@ Le cas par défaut peut lancer l'exception directement : `default -> throw new I
 
 </details>
 
-Solution : `lireLigne` dans [LecteurDepenses](../../budget-moderne/src/main/java/fr/javamoderne/budget/LecteurDepenses.java). Elle utilise une exception propre au projet, que vous créerez au module 3.
+Solution : `lireLigne` dans [LecteurDepenses](../../budget-moderne/src/main/java/com/codeinfini/budget/LecteurDepenses.java). Elle utilise une exception propre au projet, que vous créerez au module 3.
 
 ### Exercice 2 : un JSON lisible
 
@@ -444,7 +444,7 @@ Dans `Rapports`, réécrivez `enJson` avec un bloc de texte. Le résultat doit r
 
 </details>
 
-Solution : `enJson` dans [Rapports](../../budget-moderne/src/main/java/fr/javamoderne/budget/Rapports.java)
+Solution : `enJson` dans [Rapports](../../budget-moderne/src/main/java/com/codeinfini/budget/Rapports.java)
 
 ### Exercice 3 : `var` avec mesure
 

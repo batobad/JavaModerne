@@ -1,0 +1,91 @@
+package com.codeinfini.budget;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+class BudgetTest {
+
+    private final Rapports rapports = new Rapports();
+    private List<Depense> depenses;
+    private Map<Depense, BigDecimal> montants;
+
+    @BeforeEach
+    void preparer() throws IOException {
+        try (InputStream source = getClass().getResourceAsStream("/depenses.csv")) {
+            depenses = new LecteurDepenses().lire(source);
+        }
+        montants = new Convertisseur(new TauxSimules(0)).enEuros(depenses);
+    }
+
+    @Test
+    void litToutesLesDepenses() {
+        assertEquals(8, depenses.size());
+    }
+
+    @Test
+    void refuseUnTypeInconnu() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new LecteurDepenses().lireLigne("DON;D1;x;2025-01-01;RH;1;y;EUR"));
+    }
+
+    @Test
+    void refuseUnMontantNegatif() {
+        assertThrows(IllegalArgumentException.class, () -> new Achat("D1", "x", LocalDate.of(2025, 1, 1),
+                "RH", new BigDecimal("-1"), "y", "EUR"));
+    }
+
+    @Test
+    void additionneParDepartementEnEuros() {
+        Map<String, BigDecimal> totaux = rapports.totalParDepartement(montants);
+        assertEquals(new BigDecimal("10080.00"), totaux.get("Informatique"));
+        assertEquals(new BigDecimal("7601.60"), totaux.get("Commercial"));
+        assertEquals(new BigDecimal("1200.00"), totaux.get("RH"));
+    }
+
+    @Test
+    void signaleSeulementLesDepassements() {
+        Map<String, BigDecimal> depassements = rapports.depassements(
+                rapports.totalParDepartement(montants),
+                Collections.singletonMap("Commercial", new BigDecimal("7000")));
+        assertEquals(Collections.singletonMap("Commercial", new BigDecimal("601.60")), depassements);
+    }
+
+    @Test
+    void calculeLesMoyennesGlissantes() {
+        List<BigDecimal> valeurs = Arrays.asList(new BigDecimal("10"), new BigDecimal("20"), new BigDecimal("40"));
+        assertEquals(Arrays.asList(new BigDecimal("15.00"), new BigDecimal("30.00")),
+                rapports.moyennesGlissantes(valeurs, 2));
+        assertEquals(Collections.emptyList(), rapports.moyennesGlissantes(valeurs, 4));
+    }
+
+    @Test
+    void trouveLaDerniereDepense() {
+        assertEquals(depenses.get(7), rapports.derniereDepense(depenses).get());
+        assertFalse(rapports.derniereDepense(Collections.emptyList()).isPresent());
+    }
+
+    @Test
+    void decritChaqueType() {
+        assertEquals("Achat chez TechPro", rapports.decrire(depenses.get(0)));
+        assertEquals("Abonnement annuel", rapports.decrire(depenses.get(1)));
+        assertEquals("Déplacement de Awa Diallo (930 km)", rapports.decrire(depenses.get(2)));
+    }
+
+    @Test
+    void produitDuJson() {
+        assertEquals("{\n  \"departement\": \"RH\",\n  \"total\": 1200.00,\n  \"budget\": 2000\n}\n",
+                rapports.enJson("RH", new BigDecimal("1200.00"), new BigDecimal("2000")));
+    }
+}

@@ -9,10 +9,10 @@
 
 **Avant de commencer :** faites le [module 2](../module-02/README.md).
 
-Tous les exemples sont organisés comme une vraie application : un fichier par classe, chacun dans un package, avec ses imports. Ils sont prêts à lancer dans [le dossier src](src/fr/javamoderne/module03) :
+Tous les exemples sont organisés comme une vraie application : un fichier par classe, chacun dans un package, avec ses imports. Ils sont prêts à lancer dans [le dossier src](src/com/codeinfini/module03) :
 
 ```text
-fr/javamoderne/module03
+com/codeinfini/module03
 ├── Fournisseurs.java, Budgets.java, etc.     les programmes
 ├── modele                                    les données et les exceptions
 └── paiement                                  les moyens de paiement
@@ -23,7 +23,7 @@ fr/javamoderne/module03
 En Java 8, voici la classe qui représente un fournisseur, avec un nom et une ville :
 
 ```java
-package fr.javamoderne.module03.modele;
+package com.codeinfini.module03.modele;
 
 import java.util.Objects;
 
@@ -78,7 +78,7 @@ Un record est une classe faite pour transporter des données. On donne la liste 
 **Fichier 1, les données : `modele/Fournisseur.java`**
 
 ```java
-package fr.javamoderne.module03.modele;
+package com.codeinfini.module03.modele;
 
 public record Fournisseur(String nom, String ville) {
 }
@@ -94,9 +94,9 @@ Cette ligne remplace toute la classe précédente. Java crée lui-même :
 **Fichier 2, le programme : `Fournisseurs.java`**
 
 ```java
-package fr.javamoderne.module03;
+package com.codeinfini.module03;
 
-import fr.javamoderne.module03.modele.Fournisseur;
+import com.codeinfini.module03.modele.Fournisseur;
 
 public class Fournisseurs {
 
@@ -114,7 +114,7 @@ public class Fournisseurs {
 Depuis le dossier `gestion-budget` :
 
 ```bash
-java cours/module-03/src/fr/javamoderne/module03/Fournisseurs.java
+java cours/module-03/src/com/codeinfini/module03/Fournisseurs.java
 ```
 
 ```text
@@ -147,7 +147,7 @@ Un budget sans département ou avec un plafond négatif n'a pas de sens. On le v
 **Fichier 1, les données : `modele/Budget.java`**
 
 ```java
-package fr.javamoderne.module03.modele;
+package com.codeinfini.module03.modele;
 
 import java.util.Objects;
 
@@ -177,9 +177,9 @@ Ligne par ligne :
 **Fichier 2, le programme : `Budgets.java`**
 
 ```java
-package fr.javamoderne.module03;
+package com.codeinfini.module03;
 
-import fr.javamoderne.module03.modele.Budget;
+import com.codeinfini.module03.modele.Budget;
 
 public class Budgets {
 
@@ -199,7 +199,7 @@ public class Budgets {
 Depuis le dossier `gestion-budget` :
 
 ```bash
-java cours/module-03/src/fr/javamoderne/module03/Budgets.java
+java cours/module-03/src/com/codeinfini/module03/Budgets.java
 ```
 
 ```text
@@ -216,7 +216,7 @@ Un record ne change pas, mais une liste qu'il contient peut changer. La solution
 **Fichier 1, les données : `modele/Rapport.java`**
 
 ```java
-package fr.javamoderne.module03.modele;
+package com.codeinfini.module03.modele;
 
 import java.util.List;
 
@@ -231,9 +231,9 @@ public record Rapport(String titre, List<String> lignes) {
 **Fichier 2, le programme : `Rapports.java`**
 
 ```java
-package fr.javamoderne.module03;
+package com.codeinfini.module03;
 
-import fr.javamoderne.module03.modele.Rapport;
+import com.codeinfini.module03.modele.Rapport;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -254,7 +254,7 @@ public class Rapports {
 Depuis le dossier `gestion-budget` :
 
 ```bash
-java cours/module-03/src/fr/javamoderne/module03/Rapports.java
+java cours/module-03/src/com/codeinfini/module03/Rapports.java
 ```
 
 ```text
@@ -270,7 +270,7 @@ L'entreprise accepte trois moyens de paiement : la carte, le virement et les esp
 **Fichier 1, l'interface : `paiement/Paiement.java`**
 
 ```java
-package fr.javamoderne.module03.paiement;
+package com.codeinfini.module03.paiement;
 
 public sealed interface Paiement permits Carte, Virement, Especes {
 
@@ -284,7 +284,7 @@ public sealed interface Paiement permits Carte, Virement, Especes {
 **Fichier 2, la carte : `paiement/Carte.java`**
 
 ```java
-package fr.javamoderne.module03.paiement;
+package com.codeinfini.module03.paiement;
 
 public record Carte(int montant, String titulaire) implements Paiement {
 }
@@ -293,7 +293,7 @@ public record Carte(int montant, String titulaire) implements Paiement {
 **Fichier 3, le virement : `paiement/Virement.java`**
 
 ```java
-package fr.javamoderne.module03.paiement;
+package com.codeinfini.module03.paiement;
 
 public record Virement(int montant, String banque) implements Paiement {
 }
@@ -302,7 +302,7 @@ public record Virement(int montant, String banque) implements Paiement {
 **Fichier 4, les espèces : `paiement/Especes.java`**
 
 ```java
-package fr.javamoderne.module03.paiement;
+package com.codeinfini.module03.paiement;
 
 public record Especes(int montant) implements Paiement {
 }
@@ -313,12 +313,12 @@ Les quatre fichiers sont dans le même package, donc ils n'ont pas besoin d'impo
 **Fichier 5, le programme : `Paiements.java`**
 
 ```java
-package fr.javamoderne.module03;
+package com.codeinfini.module03;
 
-import fr.javamoderne.module03.paiement.Carte;
-import fr.javamoderne.module03.paiement.Especes;
-import fr.javamoderne.module03.paiement.Paiement;
-import fr.javamoderne.module03.paiement.Virement;
+import com.codeinfini.module03.paiement.Carte;
+import com.codeinfini.module03.paiement.Especes;
+import com.codeinfini.module03.paiement.Paiement;
+import com.codeinfini.module03.paiement.Virement;
 import java.util.List;
 
 public class Paiements {
@@ -344,7 +344,7 @@ Le programme est dans un autre package. Il importe donc chaque type qu'il utilis
 Depuis le dossier `gestion-budget` :
 
 ```bash
-java cours/module-03/src/fr/javamoderne/module03/Paiements.java
+java cours/module-03/src/com/codeinfini/module03/Paiements.java
 ```
 
 ```text
@@ -357,7 +357,7 @@ Total : 4955 EUR
 Essayez maintenant d'ajouter un type `Cheque` dans le package `paiement`, sans l'écrire dans `permits` :
 
 ```java
-package fr.javamoderne.module03.paiement;
+package com.codeinfini.module03.paiement;
 
 public record Cheque(int montant) implements Paiement {
 }
@@ -392,7 +392,7 @@ En Java 25, on peut d'abord vérifier et calculer.
 **Fichier 1, l'exception : `modele/DepassementException.java`**
 
 ```java
-package fr.javamoderne.module03.modele;
+package com.codeinfini.module03.modele;
 
 public class DepassementException extends RuntimeException {
 
@@ -411,9 +411,9 @@ Le constructeur vérifie les valeurs, calcule le dépassement, puis appelle `sup
 **Fichier 2, le programme : `Depassements.java`**
 
 ```java
-package fr.javamoderne.module03;
+package com.codeinfini.module03;
 
-import fr.javamoderne.module03.modele.DepassementException;
+import com.codeinfini.module03.modele.DepassementException;
 
 public class Depassements {
 
@@ -436,7 +436,7 @@ public class Depassements {
 Depuis le dossier `gestion-budget` :
 
 ```bash
-java cours/module-03/src/fr/javamoderne/module03/Depassements.java
+java cours/module-03/src/com/codeinfini/module03/Depassements.java
 ```
 
 ```text
@@ -455,11 +455,11 @@ Travaillez dans `budget-java8`, réglé sur Java 25 dans le module 1. Lancez `mv
 
 ### Exercice 1 : une exception plus précise
 
-Dans le package `fr.javamoderne.budget`, créez la classe `LigneInvalideException`, qui hérite de `IllegalArgumentException`. Son constructeur reçoit la ligne et la raison du refus. Avant `super(...)`, il coupe la ligne à 40 caractères si elle est trop longue.
+Dans le package `com.codeinfini.budget`, créez la classe `LigneInvalideException`, qui hérite de `IllegalArgumentException`. Son constructeur reçoit la ligne et la raison du refus. Avant `super(...)`, il coupe la ligne à 40 caractères si elle est trop longue.
 
 Utilisez-la dans `LecteurDepenses` à la place des deux `IllegalArgumentException`.
 
-Solution : [LigneInvalideException](../../budget-moderne/src/main/java/fr/javamoderne/budget/LigneInvalideException.java)
+Solution : [LigneInvalideException](../../budget-moderne/src/main/java/com/codeinfini/budget/LigneInvalideException.java)
 
 ### Exercice 2 : des records et une interface scellée
 
@@ -472,7 +472,7 @@ Solution : [LigneInvalideException](../../budget-moderne/src/main/java/fr/javamo
 <summary>Indice pour <code>Achat</code></summary>
 
 ```java
-package fr.javamoderne.budget;
+package com.codeinfini.budget;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -501,7 +501,7 @@ public record Achat(String id, String libelle, LocalDate date, String departemen
 
 </details>
 
-Solution : [Depense](../../budget-moderne/src/main/java/fr/javamoderne/budget/Depense.java), [Achat](../../budget-moderne/src/main/java/fr/javamoderne/budget/Achat.java), [Abonnement](../../budget-moderne/src/main/java/fr/javamoderne/budget/Abonnement.java) et [NoteDeFrais](../../budget-moderne/src/main/java/fr/javamoderne/budget/NoteDeFrais.java). Dans cette solution, `montant()` est écrite une seule fois, dans `Depense`, avec une technique du module 4.
+Solution : [Depense](../../budget-moderne/src/main/java/com/codeinfini/budget/Depense.java), [Achat](../../budget-moderne/src/main/java/com/codeinfini/budget/Achat.java), [Abonnement](../../budget-moderne/src/main/java/com/codeinfini/budget/Abonnement.java) et [NoteDeFrais](../../budget-moderne/src/main/java/com/codeinfini/budget/NoteDeFrais.java). Dans cette solution, `montant()` est écrite une seule fois, dans `Depense`, avec une technique du module 4.
 
 ### Exercice 3 : comparer
 

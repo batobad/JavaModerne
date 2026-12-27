@@ -61,7 +61,7 @@ Depuis Java 22, le programme peut utiliser d'autres fichiers. Voici deux classes
 **Fichier 1, le calcul : `Calcul.java`**
 
 ```java
-package fr.javamoderne.module01;
+package com.codeinfini.module01;
 
 public class Calcul {
 
@@ -74,7 +74,7 @@ public class Calcul {
 **Fichier 2, le programme : `Facture.java`**
 
 ```java
-package fr.javamoderne.module01;
+package com.codeinfini.module01;
 
 public class Facture {
 
@@ -84,12 +84,12 @@ public class Facture {
 }
 ```
 
-La première ligne indique le package, c'est-à-dire le groupe auquel la classe appartient. Il correspond aux dossiers : `fr.javamoderne.module01` se trouve dans `fr/javamoderne/module01`. `Facture` et `Calcul` sont dans le même package, donc `Facture` utilise `Calcul` sans import.
+La première ligne indique le package, c'est-à-dire le groupe auquel la classe appartient. Il correspond aux dossiers : `com.codeinfini.module01` se trouve dans `com/codeinfini/module01`. `Facture` et `Calcul` sont dans le même package, donc `Facture` utilise `Calcul` sans import.
 
-Les deux fichiers sont [dans le dépôt](src/fr/javamoderne/module01). Depuis le dossier `gestion-budget` :
+Les deux fichiers sont [dans le dépôt](src/com/codeinfini/module01). Depuis le dossier `gestion-budget` :
 
 ```bash
-java cours/module-01/src/fr/javamoderne/module01/Facture.java
+java cours/module-01/src/com/codeinfini/module01/Facture.java
 ```
 
 ```text
@@ -177,7 +177,7 @@ error: compact source file should not have package declaration
 Voici `Echeance.java` transformé en classe ordinaire, avec son package :
 
 ```java
-package fr.javamoderne.module01;
+package com.codeinfini.module01;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -194,15 +194,15 @@ public class Echeance {
 }
 ```
 
-**Pourquoi `fr.javamoderne` ?** Par convention, un package commence par un nom de domaine écrit à l'envers, comme `com.google` ou `org.apache`. Deux entreprises évitent ainsi d'utiliser le même nom. Ici, `fr.javamoderne` est le nom choisi pour ce cours. Dans vos projets, utilisez le domaine de votre entreprise ou, par exemple, `io.github` suivi de votre identifiant GitHub.
+**Pourquoi `com.codeinfini` ?** Par convention, un package commence par un nom de domaine écrit à l'envers, comme `com.google` ou `org.apache`. On évite ainsi que deux projets utilisent le même nom. Java ne vérifie pas ce nom : ici, `com.codeinfini` est simplement le préfixe choisi pour ce cours. Dans vos projets, utilisez le domaine de votre entreprise ou, par exemple, `io.github` suivi de votre identifiant GitHub.
 
 L'ordre est toujours le même : le package, puis les imports, puis la classe. Le contenu de `main` n'a pas changé, mais les imports sont maintenant obligatoires.
 
 ```bash
-java cours/module-01/src/fr/javamoderne/module01/Echeance.java
+java cours/module-01/src/com/codeinfini/module01/Echeance.java
 ```
 
-**Pour les professionnels :** la méthode `main` d'instance marche donc aussi dans une classe ordinaire. Vous la retrouverez dans [`Application`](../../budget-moderne/src/main/java/fr/javamoderne/budget/Application.java), dans `budget-moderne`.
+**Pour les professionnels :** la méthode `main` d'instance marche donc aussi dans une classe ordinaire. Vous la retrouverez dans [`Application`](../../budget-moderne/src/main/java/com/codeinfini/budget/Application.java), dans `budget-moderne`.
 
 ## 5. Importer un module entier (Java 25)
 
