@@ -36,16 +36,7 @@ Le cours et les trois exercices sont dans [cours/module-07](cours/module-07/READ
 
 ## Module 8 : modules et livraison
 
-1. Ajoutez un fichier `module-info.java`.
-2. Construisez une image autonome, puis lancez-la :
-
-```bash
-jlink -p budget-moderne/target/classes --add-modules io.github.batobad.budget \
-  --launcher budget=io.github.batobad.budget/io.github.batobad.budget.Application --output image
-image/bin/budget
-```
-
-Solution de la partie 1 : `module-info.java`
+Le cours et les trois exercices sont dans [cours/module-08](cours/module-08/README.md).
 
 ## Module 9 : performance et observabilité
 

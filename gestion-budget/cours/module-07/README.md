@@ -695,7 +695,7 @@ public class TauxHttp implements ServiceTaux {
 
 Le client est créé une seule fois, puis réutilisé pour toutes les dépenses. L'application n'a presque pas changé, car `Convertisseur` ne connaît que l'interface `ServiceTaux`.
 
-Dans `budget-moderne`, il faudrait aussi ajouter `requires java.net.http;` au fichier `module-info.java`. Le module 8 explique pourquoi.
+Dans `budget-moderne`, il faudrait aussi ajouter `requires java.net.http;` au fichier `module-info.java`. Le [module 8](../module-08/README.md) explique pourquoi.
 
 </details>
 
@@ -729,4 +729,4 @@ Dans `budget-moderne`, il faudrait aussi ajouter `requires java.net.http;` au fi
 - [JEP 408 : serveur web simple](https://openjdk.org/jeps/408)
 - [JEP 356 : générateurs aléatoires](https://openjdk.org/jeps/356)
 
-**Module suivant :** modules et livraison, en préparation
+**Module suivant :** [modules et livraison](../module-08/README.md)
