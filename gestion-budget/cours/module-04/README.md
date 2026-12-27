@@ -422,3 +422,5 @@ L'entreprise veut suivre ses formations. Créez un record `Formation` avec un no
 - [JEP 441 : pattern matching pour `switch`](https://openjdk.org/jeps/441)
 - [JEP 440 : motifs de records](https://openjdk.org/jeps/440)
 - [JEP 456 : variables et motifs anonymes](https://openjdk.org/jeps/456)
+
+**Module suivant :** [collections et streams modernes](../module-05/README.md)

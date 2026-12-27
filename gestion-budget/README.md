@@ -36,6 +36,7 @@ Si les accents s'affichent mal, ajoutez `-Dstdout.encoding=UTF-8` après `java`.
 - [Module 2 : écrire du code plus clair](cours/module-02/README.md)
 - [Module 3 : modéliser les données](cours/module-03/README.md)
 - [Module 4 : pattern matching](cours/module-04/README.md)
+- [Module 5 : collections et streams modernes](cours/module-05/README.md)
 
 Les supports des autres modules suivront.
 

@@ -26,11 +26,7 @@ Le cours et les trois exercices sont dans [cours/module-04](cours/module-04/READ
 
 ## Module 5 : collections et streams modernes
 
-1. Remplacez les collections construites à la main par `List.of` et `Map.of`.
-2. Utilisez `getLast()` dans `derniereDepense`.
-3. Réécrivez `moyennesGlissantes` avec `Gatherers.windowSliding`. Que se passe-t-il s'il y a moins de montants que la taille demandée ?
-
-Solution : `TauxSimules`, `Rapports.derniereDepense`, `Rapports.moyennesGlissantes`
+Le cours et les trois exercices sont dans [cours/module-05](cours/module-05/README.md).
 
 ## Module 6 : concurrence moderne
 
