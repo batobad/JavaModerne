@@ -10,11 +10,7 @@ Solution : `Rapports.totalParDepartement`
 
 ## Module 1 : prise en main de Java 25
 
-1. Passez `maven.compiler.release` à `25` dans `budget-java8/pom.xml`.
-2. Hors du projet, créez un fichier `Depenses.java` sans classe, avec une méthode `void main()`. Il lit `depenses.csv` et affiche chaque ligne. Lancez-le avec `java Depenses.java`.
-3. Dans `Application`, simplifiez la méthode `main` et remplacez les imports par `import module java.base;`.
-
-Solution : `Application`
+Le cours et les trois exercices sont dans [cours/module-01](cours/module-01/README.md).
 
 ## Module 2 : écrire du code plus clair
 

@@ -1,0 +1,257 @@
+# Module 1 : prise en main de Java 25
+
+À la fin de ce module, vous saurez :
+
+- tester une idée avec JShell ;
+- lancer un fichier Java sans le compiler à part ;
+- écrire un programme sans classe ni `static` ;
+- importer un module entier en une ligne ;
+- choisir une version de Java et essayer une fonctionnalité en preview.
+
+**Avant de commencer :** la commande `java -version` doit afficher une version 25. Pour l'exercice, il faut aussi Maven.
+
+## 1. Le problème de départ
+
+Voici le premier programme que l'on écrit en Java 8 :
+
+```java
+public class Classique {
+    public static void main(String[] args) {
+        System.out.println("Bonjour, Java 8 !");
+    }
+}
+```
+
+Pour afficher une phrase, il faut déjà écrire `public`, `class`, `static`, `void` et `String[]`. Il faut ensuite compiler avec `javac`, puis lancer avec `java`. C'est beaucoup de notions pour un débutant, et beaucoup de gestes pour un professionnel qui veut juste vérifier une idée.
+
+## 2. Tester une idée avec JShell (Java 9)
+
+JShell exécute chaque ligne dès que vous la validez. Lancez-le avec la commande `jshell` :
+
+```text
+jshell> int total(int prix, int mois) { return prix * mois; }
+|  created method total(int,int)
+
+jshell> total(350, 12)
+$2 ==> 4200
+
+jshell> var departements = List.of("RH", "Commercial")
+departements ==> [RH, Commercial]
+
+jshell> /exit
+```
+
+Le point-virgule final est facultatif, et les classes courantes comme `List` sont déjà importées. JShell range chaque résultat sans nom dans une variable, ici `$2`.
+
+**À retenir :** JShell sert à essayer une méthode ou une API. Pour garder le code, passez à un fichier.
+
+## 3. Lancer un fichier source directement (Java 11 et 22)
+
+Depuis Java 11, la commande `java` accepte un fichier source :
+
+```bash
+java Classique.java
+```
+
+Java compile le programme en mémoire et ne crée pas de fichier `.class`.
+
+Depuis Java 22, le programme peut utiliser d'autres fichiers du même dossier. Prenons `Calcul.java` :
+
+```java
+class Calcul {
+    static int total(int prix, int quantite) {
+        return prix * quantite;
+    }
+}
+```
+
+`Facture.java` peut l'appeler. Sa forme courte est expliquée à la section suivante :
+
+```java
+void main() {
+    IO.println("Total : " + Calcul.total(1200, 4) + " EUR");
+}
+```
+
+```bash
+java Facture.java
+```
+
+```text
+Total : 4800 EUR
+```
+
+**À retenir :** ce mode convient aux scripts et aux essais. Une application livrée garde un outil de construction comme Maven.
+
+## 4. Écrire un programme sans classe ni `static` (Java 25)
+
+En Java 25, le programme de départ devient :
+
+```java
+void main() {
+    IO.println("Bonjour, Java 25 !");
+}
+```
+
+Trois choses ont changé :
+
+- **La classe est implicite.** Java la crée à partir du nom du fichier. On parle de fichier source compact.
+- **`main` est une méthode d'instance.** Les mots `public` et `static` et le paramètre `String[] args` deviennent facultatifs.
+- **`IO.println` remplace `System.out.println`.** La classe `IO` propose aussi `IO.readln` pour lire une réponse au clavier.
+
+Un fichier compact importe aussi tout le module `java.base`. `List`, `Path` ou `LocalDate` s'utilisent donc sans import.
+
+Un fichier compact peut contenir des champs et plusieurs méthodes. En revanche, aucune autre classe ne peut l'utiliser par son nom. Quand le programme grandit, entourez le code d'une classe et ajoutez les imports : le reste ne change pas.
+
+**Pour les professionnels :** la méthode `main` d'instance marche aussi dans une classe ordinaire. C'est ce que fait [`Application`](../../budget-moderne/src/main/java/fr/javamoderne/budget/Application.java) dans `budget-moderne`.
+
+## 5. Importer un module entier (Java 25)
+
+Dans une classe ordinaire, une seule ligne peut remplacer une longue liste d'imports :
+
+```java
+import module java.base;
+```
+
+Elle importe tous les paquets publics du module : `java.util`, `java.io`, `java.time`, etc. Votre propre code n'a pas besoin d'être organisé en modules.
+
+Deux modules peuvent contenir le même nom. Ce programme ne compile pas :
+
+```java
+import module java.base;
+import module java.desktop;
+
+void main() {
+    List<String> departements = List.of("RH", "Commercial");
+    IO.println(departements);
+}
+```
+
+```text
+error: reference to List is ambiguous
+```
+
+Java hésite entre `java.util.List` et `java.awt.List`. Un import précis règle le problème, car il est prioritaire :
+
+```java
+import module java.base;
+import module java.desktop;
+import java.util.List;
+```
+
+**À retenir :** l'import de module est pratique pour les scripts et l'apprentissage. Dans une équipe, décidez ensemble : des imports précis montrent mieux d'où vient chaque classe.
+
+## 6. Choisir une version de Java
+
+Une nouvelle version de Java sort tous les six mois, en mars et en septembre. Certaines sont dites LTS : les fournisseurs les maintiennent pendant plusieurs années. Les plus récentes sont Java 17, 21 et 25.
+
+| Situation | Choix conseillé |
+| --- | --- |
+| Application en production | La dernière LTS que vos outils prennent en charge |
+| Apprentissage, essais | La LTS la plus récente, ici Java 25 |
+| Découverte des nouveautés | La toute dernière version |
+
+Avec Maven, la version visée se règle dans `pom.xml` :
+
+```xml
+<maven.compiler.release>25</maven.compiler.release>
+```
+
+Le compilateur refuse alors tout ce qui n'existe pas dans cette version.
+
+### Les fonctionnalités en preview
+
+Une fonctionnalité en preview est complète, mais elle peut encore changer ou disparaître. Elle est désactivée par défaut. Par exemple, Java 25 permet en preview de tester un `int` dans un `switch`. Enregistrez ce code dans `Validation.java` :
+
+```java
+void main() {
+    int montant = 4800;
+    String niveau = switch (montant) {
+        case int m when m >= 5000 -> "à valider par la direction";
+        case int m when m >= 1000 -> "à valider par le responsable";
+        case int m -> "accepté";
+    };
+    IO.println(niveau);
+}
+```
+
+`java Validation.java` échoue avec ce message :
+
+```text
+error: primitive patterns are a preview feature and are disabled by default.
+```
+
+Pour l'essayer, activez les previews :
+
+```bash
+java --enable-preview Validation.java
+```
+
+```text
+à valider par le responsable
+```
+
+**À retenir :** essayez les previews, mais ne les mettez pas en production. Un programme compilé avec une preview ne fonctionne que sur cette version précise de Java.
+
+## 7. À vous de jouer
+
+Toutes les commandes se lancent depuis le dossier `gestion-budget`.
+
+### Exercice 1 : passer le projet à Java 25
+
+Dans `budget-java8/pom.xml`, remplacez `8` par `25` dans `maven.compiler.release`. Lancez `mvn verify` : les tests doivent toujours réussir, sans autre changement.
+
+### Exercice 2 : écrire un script
+
+Créez un fichier `Depenses.java` hors de `budget-java8`. Sans déclarer de classe, il lit `budget-java8/src/main/resources/depenses.csv` et affiche la date, le libellé et le département de chaque dépense. Les lignes vides et celles qui commencent par `#` sont ignorées.
+
+Résultat attendu, pour les deux premières dépenses :
+
+```text
+Dépenses de l'entreprise
+- 2025-01-06 : Ordinateurs portables (Informatique)
+- 2025-01-10 : Hébergement cloud (Informatique)
+```
+
+<details>
+<summary>Indice</summary>
+
+`Files.readAllLines(Path.of("..."))` renvoie les lignes du fichier, et `ligne.split(";")` en sépare les colonnes. La méthode `main` peut déclarer `throws IOException`.
+
+</details>
+
+Solution : [Depenses.java](Depenses.java)
+
+### Exercice 3 : simplifier `Application`
+
+Dans la classe `Application` de `budget-java8` :
+
+1. remplacez tous les imports par `import module java.base;` ;
+2. transformez `public static void main(String[] args)` en `void main()` ;
+3. remplacez `System.out.println` par `IO.println`, et `System.out.print` par `IO.print`.
+
+Lancez `mvn verify`, puis l'application. L'affichage doit être le même qu'avant.
+
+## 8. Vérifier ses acquis
+
+1. Quelle commande lance `Facture.java` sans utiliser `javac` ?
+2. Pourquoi peut-on écrire `List.of(...)` sans import dans un fichier compact ?
+3. Que faire si deux modules importés contiennent une classe `List` ?
+4. Pourquoi éviter une fonctionnalité en preview en production ?
+
+<details>
+<summary>Réponses</summary>
+
+1. `java Facture.java`.
+2. Un fichier compact importe automatiquement le module `java.base`.
+3. Ajouter un import précis, par exemple `import java.util.List;`.
+4. Elle peut changer ou disparaître, et le programme compilé ne marche que sur cette version de Java.
+
+</details>
+
+## Pour aller plus loin
+
+- [JEP 512 : fichiers source compacts et `main` d'instance](https://openjdk.org/jeps/512)
+- [JEP 511 : imports de modules](https://openjdk.org/jeps/511)
+- [JEP 458 : lancer un programme de plusieurs fichiers](https://openjdk.org/jeps/458)
+- [JEP 222 : JShell](https://openjdk.org/jeps/222)

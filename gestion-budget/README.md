@@ -32,4 +32,8 @@ Si les accents s'affichent mal, ajoutez `-Dstdout.encoding=UTF-8` après `java`.
 
 ## Suivre le cours
 
+- [Module 1 : prise en main de Java 25](cours/module-01/README.md)
+
+Les supports des autres modules suivront.
+
 Les exercices de chaque module sont dans [EXERCICES.md](EXERCICES.md). Travaillez dans `budget-java8`, puis comparez avec `budget-moderne`. À partir du module 1, passez `maven.compiler.release` de `8` à `25` dans `budget-java8/pom.xml`.
