@@ -10,9 +10,13 @@
 - partager du code entre les méthodes d'une interface ;
 - écrire la Javadoc en Markdown.
 
-**Avant de commencer :** faites le [module 1](../module-01/README.md). Les exemples complets commencent par un commentaire qui donne le nom du fichier. Copiez l'exemple dans ce fichier, puis lancez-le, par exemple avec `java TypesLocaux.java`. Les exemples en plusieurs fichiers sont déjà dans le dépôt.
+**Avant de commencer :** faites le [module 1](../module-01/README.md). Ce module contient deux sortes d'exemples :
 
-Dans ces fichiers compacts, les imports sont facultatifs. Nous les écrivons quand même, pour montrer d'où vient chaque classe.
+- **Les petits essais tiennent dans un seul fichier, sans classe ni package.** Leur première ligne donne le nom du fichier. Copiez l'exemple dans ce fichier, puis lancez-le, par exemple avec `java TypesLocaux.java`. Les imports y sont facultatifs, mais nous les écrivons pour montrer d'où vient chaque classe.
+- **Les exemples à plusieurs fichiers sont organisés comme une vraie application.** Chaque classe a son fichier et son package. Ils sont prêts à lancer dans [le dossier src](src/fr/javamoderne/module02).
+
+> [!IMPORTANT]
+> Un fichier sans classe ne peut pas avoir de package : il sert seulement aux essais. Dans une application, écrivez toujours une classe dans un package. Le [module 1](../module-01/README.md#et-le-package-) explique cette règle.
 
 ## 1. Le problème de départ
 
@@ -141,9 +145,11 @@ int prixApresRemise(String article, int prix) {
 
 Un `switch` qui donne une valeur doit prévoir tous les cas. Avec une énumération, on peut se passer de `default`.
 
-**Fichier 1, l'énumération : `Priorite.java`**
+**Fichier 1, l'énumération : `modele/Priorite.java`**
 
 ```java
+package fr.javamoderne.module02.modele;
+
 public enum Priorite {
     BASSE, NORMALE, URGENTE
 }
@@ -152,23 +158,30 @@ public enum Priorite {
 **Fichier 2, le programme : `Delais.java`**
 
 ```java
-void main() {
-    IO.println(delaiEnJours(Priorite.URGENTE));
-}
+package fr.javamoderne.module02;
 
-int delaiEnJours(Priorite priorite) {
-    return switch (priorite) {
-        case BASSE -> 30;
-        case NORMALE -> 10;
-        case URGENTE -> 1;
-    };
+import fr.javamoderne.module02.modele.Priorite;
+
+public class Delais {
+
+    void main() {
+        IO.println(delaiEnJours(Priorite.URGENTE));
+    }
+
+    int delaiEnJours(Priorite priorite) {
+        return switch (priorite) {
+            case BASSE -> 30;
+            case NORMALE -> 10;
+            case URGENTE -> 1;
+        };
+    }
 }
 ```
 
-Les deux fichiers sont dans le dossier [delais](delais). Aucun import n'est nécessaire, car ils sont au même endroit. Depuis `gestion-budget` :
+Le programme et l'énumération sont dans deux packages différents. `Delais` doit donc importer `Priorite`. Depuis le dossier `gestion-budget` :
 
 ```bash
-java cours/module-02/delais/Delais.java
+java cours/module-02/src/fr/javamoderne/module02/Delais.java
 ```
 
 ```text
@@ -288,11 +301,23 @@ Ici, l'exception annonce que le texte n'est pas un nombre. La réponse est toujo
 
 Depuis Java 8, une interface peut contenir des méthodes `default`. Depuis Java 9, elle peut aussi contenir des méthodes `private`, qui évitent de répéter le même code.
 
-L'exemple comporte trois fichiers, rangés dans le même dossier. En Java, on place normalement chaque interface et chaque classe dans son propre fichier, qui porte le même nom.
+L'exemple comporte trois fichiers, car chacun a un seul rôle. Ils sont rangés dans deux packages :
 
-**Fichier 1, l'interface : `Affichable.java`**
+```text
+fr/javamoderne/module02
+├── Affichage.java          le programme
+└── modele
+    ├── Affichable.java     l'interface
+    └── Departement.java    la classe
+```
+
+Séparer ainsi les rôles s'appelle la séparation des responsabilités, ou *separation of concerns*. On sait où chercher, et on peut changer une partie sans toucher aux autres.
+
+**Fichier 1, l'interface : `modele/Affichable.java`**
 
 ```java
+package fr.javamoderne.module02.modele;
+
 public interface Affichable {
 
     String nom();
@@ -315,9 +340,11 @@ public interface Affichable {
 - `titre()` et `resume()` sont des méthodes `default` : les classes les reçoivent toutes prêtes.
 - `encadrer(...)` est `private` : seules les méthodes de l'interface peuvent l'appeler. Sans elle, il faudrait écrire les crochets deux fois.
 
-**Fichier 2, la classe : `Departement.java`**
+**Fichier 2, la classe : `modele/Departement.java`**
 
 ```java
+package fr.javamoderne.module02.modele;
+
 public class Departement implements Affichable {
 
     @Override
@@ -327,24 +354,31 @@ public class Departement implements Affichable {
 }
 ```
 
-`implements Affichable` signifie que la classe respecte l'interface. Elle écrit seulement `nom()`.
+`implements Affichable` signifie que la classe respecte l'interface. Elle écrit seulement `nom()`. `Affichable` est dans le même package, donc il n'y a pas d'import.
 
 **Fichier 3, le programme : `Affichage.java`**
 
 ```java
-void main() {
-    Departement departement = new Departement();
-    IO.println(departement.titre());
-    IO.println(departement.resume());
+package fr.javamoderne.module02;
+
+import fr.javamoderne.module02.modele.Departement;
+
+public class Affichage {
+
+    void main() {
+        Departement departement = new Departement();
+        IO.println(departement.titre());
+        IO.println(departement.resume());
+    }
 }
 ```
 
-Ce fichier contient seulement `main`. Il crée un département et appelle les deux méthodes reçues de l'interface.
+Ce fichier contient seulement `main`. `Departement` est dans un autre package, `fr.javamoderne.module02.modele` : il faut l'importer. `String` et `IO` n'ont pas besoin d'import, car ils sont dans `java.lang`.
 
-**Lancer l'exemple.** Les trois fichiers sont dans le dossier [affichage](affichage). Depuis `gestion-budget` :
+Depuis le dossier `gestion-budget` :
 
 ```bash
-java cours/module-02/affichage/Affichage.java
+java cours/module-02/src/fr/javamoderne/module02/Affichage.java
 ```
 
 ```text
@@ -352,9 +386,7 @@ java cours/module-02/affichage/Affichage.java
 [ Informatique ]
 ```
 
-Java trouve et compile lui-même les deux autres fichiers, comme vu dans le module 1.
-
-**Pourquoi n'y a-t-il aucun import ?** `String` et `IO` sont dans `java.lang`, toujours disponible. `Affichable` et `Departement` sont dans le même dossier et n'ont pas de paquet : ils se voient sans import. Dans un vrai projet, une classe d'un autre paquet demanderait un import.
+Java trouve et compile lui-même les deux autres fichiers, comme dans le module 1.
 
 ## 8. Écrire la Javadoc en Markdown (Java 23)
 

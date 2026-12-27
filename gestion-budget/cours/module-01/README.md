@@ -5,6 +5,7 @@
 - tester une idée avec JShell ;
 - lancer un fichier Java sans le compiler à part ;
 - écrire un programme sans classe ni `static` ;
+- savoir quand écrire un package et des imports ;
 - importer un module entier en une ligne ;
 - choisir une version de Java et essayer une fonctionnalité en preview.
 
@@ -55,26 +56,40 @@ java Classique.java
 
 Java compile le programme en mémoire et ne crée pas de fichier `.class`.
 
-Depuis Java 22, le programme peut utiliser d'autres fichiers du même dossier. Prenons `Calcul.java` :
+Depuis Java 22, le programme peut utiliser d'autres fichiers. Voici deux classes du même package, chacune dans son fichier.
+
+**Fichier 1, le calcul : `Calcul.java`**
 
 ```java
-class Calcul {
-    static int total(int prix, int quantite) {
+package fr.javamoderne.module01;
+
+public class Calcul {
+
+    public static int total(int prix, int quantite) {
         return prix * quantite;
     }
 }
 ```
 
-`Facture.java` peut l'appeler. Sa forme courte est expliquée à la section suivante :
+**Fichier 2, le programme : `Facture.java`**
 
 ```java
-void main() {
-    IO.println("Total : " + Calcul.total(1200, 4) + " EUR");
+package fr.javamoderne.module01;
+
+public class Facture {
+
+    public static void main(String[] args) {
+        System.out.println("Total : " + Calcul.total(1200, 4) + " EUR");
+    }
 }
 ```
 
+La première ligne indique le package, c'est-à-dire le groupe auquel la classe appartient. Il correspond aux dossiers : `fr.javamoderne.module01` se trouve dans `fr/javamoderne/module01`. `Facture` et `Calcul` sont dans le même package, donc `Facture` utilise `Calcul` sans import.
+
+Les deux fichiers sont [dans le dépôt](src/fr/javamoderne/module01). Depuis le dossier `gestion-budget` :
+
 ```bash
-java Facture.java
+java cours/module-01/src/fr/javamoderne/module01/Facture.java
 ```
 
 ```text
@@ -107,7 +122,7 @@ Trois choses ont changé par rapport à Java 8 :
 
 ### Et les imports ?
 
-Le programme ci-dessus est complet : il ne lui manque aucun import. `IO` se trouve dans le paquet `java.lang`, comme `String` et `System`, et Java importe toujours ce paquet.
+Le programme ci-dessus est complet : il ne lui manque aucun import. `IO` se trouve dans le package `java.lang`, comme `String` et `System`, et Java importe toujours ce package.
 
 En général, les autres classes demandent un import. Voici un fichier `Echeance.java` avec ses imports écrits en entier :
 
@@ -131,7 +146,7 @@ Budget à rendre le 2025-12-31
 
 Chaque import indique où se trouve une classe : `LocalDate` est dans `java.time`, et `List` dans `java.util`.
 
-Supprimez maintenant les deux lignes `import` et relancez `java Echeance.java` : le résultat est le même. Dans un fichier compact, Java importe automatiquement tout le module `java.base`, qui contient ces deux paquets.
+Supprimez maintenant les deux lignes `import` et relancez `java Echeance.java` : le résultat est le même. Dans un fichier compact, Java importe automatiquement tout le module `java.base`, qui contient ces deux packages.
 
 | Où écrivez-vous le code ? | `String`, `System`, `IO` | `List`, `LocalDate`, `Path` |
 | --- | --- | --- |
@@ -140,11 +155,52 @@ Supprimez maintenant les deux lignes `import` et relancez `java Echeance.java` :
 
 **Conseil pour débuter :** écrivez les imports même quand ils sont facultatifs. Vous apprendrez où se trouve chaque classe, et votre code marchera encore si vous le placez dans une classe ordinaire.
 
-### Faire grandir le programme
+### Et le package ?
 
-Un fichier compact peut contenir des champs et plusieurs méthodes. En revanche, aucune autre classe ne peut l'utiliser par son nom. Quand le programme grandit, entourez le code d'une classe et ajoutez les imports qui manquent : le reste ne change pas.
+> [!IMPORTANT]
+> **Dans une application, chaque classe appartient à un package.** Il range le code et évite les conflits entre deux classes de même nom.
+>
+> **Un fichier sans classe ne peut pas avoir de package.** C'est une exception, réservée aux essais et aux petits scripts.
 
-**Pour les professionnels :** la méthode `main` d'instance marche aussi dans une classe ordinaire. C'est ce que fait [`Application`](../../budget-moderne/src/main/java/fr/javamoderne/budget/Application.java) dans `budget-moderne`.
+| | Fichier compact, sans classe | Classe ordinaire |
+| --- | --- | --- |
+| Package | Interdit | À écrire toujours |
+| Import de `List`, `LocalDate`, etc. | Facultatif | Obligatoire |
+| Usage | Essais, petits scripts | Applications |
+
+Si vous ajoutez un package à un fichier compact, Java refuse de compiler :
+
+```text
+error: compact source file should not have package declaration
+```
+
+Voici `Echeance.java` sous cette forme :
+
+```java
+package fr.javamoderne.module01;
+
+import java.time.LocalDate;
+import java.util.List;
+
+public class Echeance {
+
+    void main() {
+        List<String> departements = List.of("Informatique", "Commercial", "RH");
+        LocalDate echeance = LocalDate.of(2025, 12, 31);
+
+        IO.println("Départements : " + departements);
+        IO.println("Budget à rendre le " + echeance);
+    }
+}
+```
+
+L'ordre est toujours le même : le package, puis les imports, puis la classe. Le contenu de `main` n'a pas changé, mais les imports sont maintenant obligatoires.
+
+```bash
+java cours/module-01/src/fr/javamoderne/module01/Echeance.java
+```
+
+**Pour les professionnels :** la méthode `main` d'instance marche aussi dans une classe ordinaire. C'est ce que fait aussi [`Application`](../../budget-moderne/src/main/java/fr/javamoderne/budget/Application.java) dans `budget-moderne`.
 
 ## 5. Importer un module entier (Java 25)
 
@@ -154,7 +210,7 @@ Dans une classe ordinaire, une seule ligne peut remplacer une longue liste d'imp
 import module java.base;
 ```
 
-Elle importe tous les paquets publics du module : `java.util`, `java.io`, `java.time`, etc. Votre propre code n'a pas besoin d'être organisé en modules.
+Elle importe tous les packages publics du module : `java.util`, `java.io`, `java.time`, etc. Votre propre code n'a pas besoin d'être organisé en modules.
 
 Deux modules peuvent contenir le même nom. Ce programme ne compile pas :
 
@@ -277,18 +333,20 @@ Lancez `mvn verify`, puis l'application. L'affichage doit être le même qu'avan
 
 ## 8. Vérifier ses acquis
 
-1. Quelle commande lance `Facture.java` sans utiliser `javac` ?
+1. Quelle commande lance `Classique.java` sans utiliser `javac` ?
 2. Pourquoi peut-on écrire `List.of(...)` sans import dans un fichier compact ?
 3. Que faire si deux modules importés contiennent une classe `List` ?
 4. Pourquoi éviter une fonctionnalité en preview en production ?
+5. Un fichier compact peut-il avoir un package ?
 
 <details>
 <summary>Réponses</summary>
 
-1. `java Facture.java`.
+1. `java Classique.java`.
 2. Un fichier compact importe automatiquement le module `java.base`.
 3. Ajouter un import précis, par exemple `import java.util.List;`.
 4. Elle peut changer ou disparaître, et le programme compilé ne marche que sur cette version de Java.
+5. Non. Il faut alors écrire une classe ordinaire.
 
 </details>
 
