@@ -10,7 +10,7 @@
 
 **Avant de commencer :** il faut connaître les classes, les méthodes, les listes et la boucle `for`. Si vous utilisez déjà `filter`, `map` et `collect` sans hésiter, passez au [module 1](../module-01/README.md).
 
-Les streams existent depuis Java 8. Tout le code de ce module s'écrit donc en Java 8. Pour lancer les exemples avec les commandes ci-dessous, utilisez le JDK 25, comme dans le reste du cours.
+Les lambdas et les streams existent depuis Java 8. Les programmes de ce module créent leurs listes avec `List.of`, arrivé avec Java 9 : **il faut donc Java 9 au minimum**. Pour lancer les exemples avec les commandes ci-dessous, utilisez le JDK 25, comme dans le reste du cours.
 
 **Vous êtes sous Windows ?** Lisez d'abord la partie [Sous Windows](../../README.md#sous-windows) : elle évite les problèmes d'accents.
 
@@ -89,13 +89,12 @@ public class Depense {
 package io.github.batobad.module00.donnees;
 
 import io.github.batobad.module00.modele.Depense;
-import java.util.Arrays;
 import java.util.List;
 
 public class Donnees {
 
     public static List<Depense> depenses() {
-        return Arrays.asList(
+        return List.of(
                 new Depense("Ordinateurs", "Informatique", 4800),
                 new Depense("Salon", "Commercial", 6200),
                 new Depense("Écrans", "Informatique", 1500),
@@ -105,15 +104,15 @@ public class Donnees {
 }
 ```
 
-### `Arrays.asList` ou `List.of` ?
+### Pourquoi `List.of` et pas `Arrays.asList` ?
 
-Ce module reste en Java 8, donc il utilise `Arrays.asList`. **Depuis Java 9, on écrit plutôt `List.of`**, plus court et plus sûr :
+`List.of` crée une liste que personne ne peut modifier. Dans du code plus ancien, vous verrez souvent `Arrays.asList` à la place, car `List.of` n'existe que depuis Java 9 :
 
 ```java
-// Java 8
+// Ancien code
 List<String> avant = Arrays.asList("Informatique", "Commercial", "RH");
 
-// Java 9 et plus
+// Depuis Java 9
 List<String> apres = List.of("Informatique", "Commercial", "RH");
 ```
 
@@ -153,7 +152,7 @@ Ce besoin est partout dans un programme :
 ```java
 package io.github.batobad.module00.lambdas;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
@@ -161,20 +160,22 @@ import java.util.List;
 public class AvantApres {
 
     public static void main(String[] args) {
-        List<String> departements = Arrays.asList("Informatique", "RH", "Commercial");
+        List<String> departements = List.of("Informatique", "RH", "Commercial");
 
         // Avant Java 8 : trier du nom le plus court au plus long.
-        Collections.sort(departements, new Comparator<String>() {
+        List<String> avant = new ArrayList<>(departements);
+        Collections.sort(avant, new Comparator<String>() {
             @Override
             public int compare(String a, String b) {
                 return Integer.compare(a.length(), b.length());
             }
         });
-        System.out.println("Avant : " + departements);
+        System.out.println("Avant : " + avant);
 
         // Depuis Java 8 : le même tri.
-        departements.sort((a, b) -> Integer.compare(a.length(), b.length()));
-        System.out.println("Après : " + departements);
+        List<String> apres = new ArrayList<>(departements);
+        apres.sort((a, b) -> Integer.compare(a.length(), b.length()));
+        System.out.println("Après : " + apres);
     }
 }
 ```
@@ -189,6 +190,8 @@ java cours/module-00/src/io/github/batobad/module00/lambdas/AvantApres.java
 Avant : [RH, Commercial, Informatique]
 Après : [RH, Commercial, Informatique]
 ```
+
+`new ArrayList<>(departements)` crée une copie que l'on peut trier, car une liste créée avec `List.of` ne se modifie pas.
 
 Dans la première version, une seule ligne est utile : celle qui compare les longueurs. Tout le reste est de l'emballage.
 
