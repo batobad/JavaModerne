@@ -2,7 +2,8 @@
 
 À la fin de ce module, vous saurez :
 
-- expliquer ce qu'est une lambda, en lire une et en écrire une ;
+- expliquer ce qu'est une lambda et pourquoi elle existe ;
+- lire et écrire une lambda ;
 - filtrer, transformer, trier et regrouper des données avec un stream ;
 - traduire une boucle en stream ;
 - dire ce que les streams changent vraiment, et quand garder une boucle.
@@ -110,6 +111,78 @@ Les streams utilisent des lambdas partout. Si vous n'en avez jamais vu, prenez l
 
 **En une phrase :** une lambda est une petite méthode sans nom, que l'on peut donner à une autre méthode, comme on lui donne un nombre ou un texte.
 
+### Pourquoi les lambdas existent-elles ?
+
+**La raison en une phrase :** pouvoir donner une **action** à une méthode, aussi facilement qu'on lui donne un nombre ou un texte.
+
+Ce besoin est partout dans un programme :
+
+- « Trie cette liste, **et voici comment comparer** deux éléments. »
+- « Quand on clique sur ce bouton, **voici ce qu'il faut faire**. »
+- « Garde certaines dépenses, **et voici lesquelles**. »
+
+**Avant Java 8**, sorti en 2014, une méthode ne pouvait recevoir que des valeurs simples ou des objets. Pour donner une action, il fallait donc fabriquer un objet autour d'elle, en général avec une **classe anonyme** : une classe sans nom, écrite à l'endroit où l'on s'en sert.
+
+**Le programme : `lambdas/AvantApres.java`**
+
+```java
+package io.github.batobad.module00.lambdas;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+public class AvantApres {
+
+    public static void main(String[] args) {
+        List<String> departements = Arrays.asList("Informatique", "RH", "Commercial");
+
+        // Avant Java 8 : trier du nom le plus court au plus long.
+        Collections.sort(departements, new Comparator<String>() {
+            @Override
+            public int compare(String a, String b) {
+                return Integer.compare(a.length(), b.length());
+            }
+        });
+        System.out.println("Avant : " + departements);
+
+        // Depuis Java 8 : le même tri.
+        departements.sort((a, b) -> Integer.compare(a.length(), b.length()));
+        System.out.println("Après : " + departements);
+    }
+}
+```
+
+Toutes les commandes se lancent depuis le dossier `gestion-budget` :
+
+```bash
+java cours/module-00/src/io/github/batobad/module00/lambdas/AvantApres.java
+```
+
+```text
+Avant : [RH, Commercial, Informatique]
+Après : [RH, Commercial, Informatique]
+```
+
+Dans la première version, une seule ligne est utile : celle qui compare les longueurs. Tout le reste est de l'emballage.
+
+**Les difficultés des développeurs, et ce qui a changé :**
+
+| Avant les lambdas | Avec les lambdas |
+| --- | --- |
+| Cinq ou six lignes pour une seule ligne utile | On écrit seulement la ligne utile |
+| L'idée se perd au milieu de `new`, `@Override` et des accolades | On lit directement ce que fait le code |
+| C'était si long que l'on préférait souvent recopier une boucle et changer une ligne | On écrit la boucle une fois, et on lui donne l'action |
+| Une erreur corrigée dans une boucle restait dans ses copies | On corrige à un seul endroit |
+| Une API comme les streams aurait été trop lourde à utiliser | `filter`, `map` et les autres deviennent naturels |
+
+Le dernier point est important : **les lambdas et les streams sont arrivés ensemble**, dans Java 8, parce que les streams ont besoin des lambdas pour être agréables à écrire.
+
+**Ce que les lambdas ne changent pas :** elles ne rendent pas possible ce qui était impossible, et ne rendent pas un programme plus rapide par elles-mêmes. Elles rendent le code plus court, plus clair et plus facile à réutiliser.
+
+Voyons maintenant ce problème pas à pas, sur nos dépenses.
+
 ### Le problème : deux méthodes presque identiques
 
 On veut les dépenses de plus de 1 000, puis celles du département Informatique.
@@ -153,8 +226,6 @@ public class Probleme {
     }
 }
 ```
-
-Toutes les commandes se lancent depuis le dossier `gestion-budget` :
 
 ```bash
 java cours/module-00/src/io/github/batobad/module00/lambdas/Probleme.java
@@ -1265,6 +1336,7 @@ public Map<String, BigDecimal> totalParDepartement(Map<Depense, BigDecimal> mont
 4. La liste de départ change-t-elle après `sorted` ?
 5. Un stream est-il toujours plus rapide qu'une boucle ?
 6. Quelles interfaces une lambda peut-elle remplacer ?
+7. Comment donnait-on une action à une méthode avant Java 8 ?
 
 <details>
 <summary>Réponses</summary>
@@ -1275,6 +1347,7 @@ public Map<String, BigDecimal> totalParDepartement(Map<Depense, BigDecimal> mont
 4. Non. Un stream ne modifie jamais la liste de départ.
 5. Non. Son intérêt est surtout d'écrire un code plus clair.
 6. Celles qui ont une seule méthode à écrire : les interfaces fonctionnelles.
+7. Avec un objet, souvent créé par une classe anonyme. Il fallait plusieurs lignes pour une seule ligne utile.
 
 </details>
 
