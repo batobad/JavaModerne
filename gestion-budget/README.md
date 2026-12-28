@@ -92,6 +92,7 @@ Les petits programmes du dossier `cours` se lancent plutôt depuis le terminal, 
 - [Module 6 : concurrence moderne](cours/module-06/README.md)
 - [Module 7 : l'API du quotidien](cours/module-07/README.md)
 - [Module 8 : modules et livraison](cours/module-08/README.md)
+- [Module 9 : performance et observabilité](cours/module-09/README.md)
 
 Les supports des autres modules suivront.
 

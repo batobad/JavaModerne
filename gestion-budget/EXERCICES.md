@@ -40,21 +40,7 @@ Le cours et les trois exercices sont dans [cours/module-08](cours/module-08/READ
 
 ## Module 9 : performance et observabilité
 
-1. Créez un cache AOT, puis comparez la durée de démarrage avec et sans lui :
-
-```bash
-JAR=budget-moderne/target/budget-moderne-1.0-SNAPSHOT.jar
-java -XX:AOTCacheOutput=budget.aot -cp $JAR io.github.batobad.budget.Application
-time java -cp $JAR io.github.batobad.budget.Application
-time java -XX:AOTCache=budget.aot -cp $JAR io.github.batobad.budget.Application
-```
-
-2. Enregistrez l'exécution avec JDK Flight Recorder, puis affichez son résumé :
-
-```bash
-java -XX:StartFlightRecording:filename=budget.jfr -cp $JAR io.github.batobad.budget.Application
-jfr summary budget.jfr
-```
+Le cours et les trois exercices sont dans [cours/module-09](cours/module-09/README.md).
 
 ## Module 10 : migrer une application existante
 

@@ -519,4 +519,4 @@ Résultat : `Moyenne : 3150`. Vous pouvez changer ou renommer `Moyenne` sans gê
 - [JEP 282 : jlink](https://openjdk.org/jeps/282)
 - [JEP 392 : jpackage](https://openjdk.org/jeps/392)
 
-**Module suivant :** performance et observabilité, en préparation
+**Module suivant :** [performance et observabilité](../module-09/README.md)
