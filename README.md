@@ -2,6 +2,10 @@
 
 Apprendre les nouveautés de Java, de Java 9 à Java 25, en modernisant de vraies applications. Le projet s'adresse aux développeurs professionnels et aux étudiants qui connaissent déjà les bases de Java.
 
+## Une question, un passage pas clair ?
+
+Venez en parler dans les [Discussions](https://github.com/batobad/JavaModerne/discussions).
+
 ## Applications
 
 | Dossier | Application | Contenu |
