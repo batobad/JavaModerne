@@ -1,8 +1,8 @@
-# Module 0 : les bases des streams
+# Module 0 : les lambdas et les bases des streams
 
 À la fin de ce module, vous saurez :
 
-- lire et écrire une lambda ;
+- expliquer ce qu'est une lambda, en lire une et en écrire une ;
 - filtrer, transformer, trier et regrouper des données avec un stream ;
 - traduire une boucle en stream ;
 - dire ce que les streams changent vraiment, et quand garder une boucle.
@@ -13,7 +13,7 @@ Les streams existent depuis Java 8. Tout le code de ce module s'écrit donc en J
 
 **Vous êtes sous Windows ?** Lisez d'abord la partie [Sous Windows](../../README.md#sous-windows) : elle évite les problèmes d'accents.
 
-Chaque programme fait le même travail deux fois :
+Le module commence par les lambdas, depuis zéro. Ensuite, à partir de la partie 4, chaque programme fait le même travail deux fois :
 
 - la méthode `avant` utilise une boucle, comme avant Java 8 ;
 - la méthode `apres` utilise un stream.
@@ -25,6 +25,8 @@ io/github/batobad/module00
 ├── Filtrer.java, Transformer.java, etc.   les programmes
 ├── donnees
 │   └── Donnees.java                       la liste des dépenses
+├── lambdas
+│   └── Etapes.java, Outils.java, etc.     les exemples de la partie 2
 └── modele
     ├── Depense.java                       une dépense
     └── Monnaie.java                       une devise, pour la partie 11
@@ -104,68 +106,513 @@ public class Donnees {
 
 ## 2. D'abord, la lambda
 
-Les streams reçoivent souvent une petite action à appliquer : « le montant dépasse-t-il 1 000 ? ». Avant Java 8, il fallait créer une classe pour l'écrire. Une **lambda** l'écrit en une ligne.
+Les streams utilisent des lambdas partout. Si vous n'en avez jamais vu, prenez le temps de lire cette partie : le reste du module sera beaucoup plus simple.
 
-**Le programme : `Lambdas.java`**
+**En une phrase :** une lambda est une petite méthode sans nom, que l'on peut donner à une autre méthode, comme on lui donne un nombre ou un texte.
+
+### Le problème : deux méthodes presque identiques
+
+On veut les dépenses de plus de 1 000, puis celles du département Informatique.
+
+**Le programme : `lambdas/Probleme.java`**
 
 ```java
-package io.github.batobad.module00;
+package io.github.batobad.module00.lambdas;
 
 import io.github.batobad.module00.donnees.Donnees;
 import io.github.batobad.module00.modele.Depense;
-import java.util.function.Predicate;
+import java.util.ArrayList;
+import java.util.List;
 
-public class Lambdas {
+public class Probleme {
 
     public static void main(String[] args) {
-        Depense premiere = Donnees.depenses().get(0);
+        List<Depense> depenses = Donnees.depenses();
+        System.out.println("Grosses : " + grosses(depenses));
+        System.out.println("Informatique : " + informatique(depenses));
+    }
 
-        // Avant : une classe anonyme.
-        Predicate<Depense> grosseAvant = new Predicate<Depense>() {
-            @Override
-            public boolean test(Depense depense) {
-                return depense.getMontant() > 1000;
+    static List<Depense> grosses(List<Depense> depenses) {
+        List<Depense> resultat = new ArrayList<>();
+        for (Depense depense : depenses) {
+            if (depense.getMontant() > 1000) {
+                resultat.add(depense);
             }
-        };
+        }
+        return resultat;
+    }
 
-        // Après : une lambda.
-        Predicate<Depense> grosseApres = depense -> depense.getMontant() > 1000;
-
-        System.out.println("Avant : " + grosseAvant.test(premiere));
-        System.out.println("Après : " + grosseApres.test(premiere));
+    static List<Depense> informatique(List<Depense> depenses) {
+        List<Depense> resultat = new ArrayList<>();
+        for (Depense depense : depenses) {
+            if (depense.getDepartement().equals("Informatique")) {
+                resultat.add(depense);
+            }
+        }
+        return resultat;
     }
 }
 ```
 
-La lambda `depense -> depense.getMontant() > 1000` se lit en trois parties :
-
-- `depense` : ce que l'action reçoit ;
-- `->` : « donne » ;
-- `depense.getMontant() > 1000` : ce qu'elle renvoie, ici vrai ou faux.
-
-Java connaît le type de `depense`, car `Predicate<Depense>` l'indique. Un `Predicate` est une action qui répond par vrai ou faux.
-
 Toutes les commandes se lancent depuis le dossier `gestion-budget` :
 
 ```bash
-java cours/module-00/src/io/github/batobad/module00/Lambdas.java
+java cours/module-00/src/io/github/batobad/module00/lambdas/Probleme.java
 ```
 
 ```text
-Avant : true
-Après : true
+Grosses : [Ordinateurs (4800), Salon (6200), Écrans (1500)]
+Informatique : [Ordinateurs (4800), Écrans (1500)]
 ```
 
-### La référence de méthode
+Comparez les deux méthodes. **Une seule ligne change : la condition du `if`.** Pour une troisième recherche, il faudrait encore tout recopier.
 
-Quand la lambda appelle une seule méthode, on peut l'écrire plus court avec `::`.
+On sait déjà donner un nombre ou un texte à une méthode. Ici, on voudrait lui donner **la condition elle-même**.
+
+### La solution, en trois étapes
+
+On commence par décrire ce qu'est une condition : elle reçoit une dépense, et répond par vrai ou faux.
+
+**Fichier 1, la condition : `lambdas/Condition.java`**
+
+```java
+package io.github.batobad.module00.lambdas;
+
+import io.github.batobad.module00.modele.Depense;
+
+public interface Condition {
+
+    boolean accepte(Depense depense);
+}
+```
+
+On écrit ensuite la boucle **une seule fois**. La condition arrive en paramètre :
+
+**Fichier 2, la boucle : `lambdas/Selection.java`**
+
+```java
+package io.github.batobad.module00.lambdas;
+
+import io.github.batobad.module00.modele.Depense;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Selection {
+
+    public static List<Depense> garder(List<Depense> depenses, Condition condition) {
+        List<Depense> resultat = new ArrayList<>();
+        for (Depense depense : depenses) {
+            if (condition.accepte(depense)) {
+                resultat.add(depense);
+            }
+        }
+        return resultat;
+    }
+}
+```
+
+Il reste à fournir une condition. Voici d'abord la façon la plus longue, une classe complète :
+
+**Fichier 3, une condition : `lambdas/GrosseDepense.java`**
+
+```java
+package io.github.batobad.module00.lambdas;
+
+import io.github.batobad.module00.modele.Depense;
+
+public class GrosseDepense implements Condition {
+
+    @Override
+    public boolean accepte(Depense depense) {
+        return depense.getMontant() > 1000;
+    }
+}
+```
+
+Le programme donne la même condition de trois façons :
+
+**Fichier 4, le programme : `lambdas/Etapes.java`**
+
+```java
+package io.github.batobad.module00.lambdas;
+
+import io.github.batobad.module00.donnees.Donnees;
+import io.github.batobad.module00.modele.Depense;
+import java.util.List;
+
+public class Etapes {
+
+    public static void main(String[] args) {
+        List<Depense> depenses = Donnees.depenses();
+
+        // Étape 1 : une classe dans son propre fichier.
+        System.out.println("Classe : " + Selection.garder(depenses, new GrosseDepense()));
+
+        // Étape 2 : une classe anonyme, écrite sur place et sans nom.
+        System.out.println("Anonyme : " + Selection.garder(depenses, new Condition() {
+            @Override
+            public boolean accepte(Depense depense) {
+                return depense.getMontant() > 1000;
+            }
+        }));
+
+        // Étape 3 : une lambda.
+        System.out.println("Lambda : " + Selection.garder(depenses, depense -> depense.getMontant() > 1000));
+
+        // Une autre condition ? Une autre lambda, et rien d'autre à écrire.
+        System.out.println("RH : " + Selection.garder(depenses, depense -> depense.getDepartement().equals("RH")));
+    }
+}
+```
+
+```bash
+java cours/module-00/src/io/github/batobad/module00/lambdas/Etapes.java
+```
+
+```text
+Classe : [Ordinateurs (4800), Salon (6200), Écrans (1500)]
+Anonyme : [Ordinateurs (4800), Salon (6200), Écrans (1500)]
+Lambda : [Ordinateurs (4800), Salon (6200), Écrans (1500)]
+RH : [Forum emploi (120)]
+```
+
+Les trois premières lignes sont identiques. Seule la quantité de code change :
+
+| Étape | Ce qu'il faut écrire |
+| --- | --- |
+| Classe | Un fichier entier |
+| Classe anonyme | Six lignes, dont une seule utile |
+| Lambda | La ligne utile |
+
+### Comment passe-t-on de la méthode à la lambda ?
+
+Partez de la méthode, et enlevez ce que Java peut deviner :
+
+| On enlève | Il reste |
+| --- | --- |
+| Rien | `public boolean accepte(Depense depense) { return depense.getMontant() > 1000; }` |
+| Le nom et le type de retour, et on ajoute `->` | `(Depense depense) -> { return depense.getMontant() > 1000; }` |
+| Le type du paramètre | `(depense) -> { return depense.getMontant() > 1000; }` |
+| Les accolades et `return` | `(depense) -> depense.getMontant() > 1000` |
+| Les parenthèses | `depense -> depense.getMontant() > 1000` |
+
+**Comment Java devine-t-il ?** La méthode `garder` attend une `Condition`. Cette interface n'a qu'une méthode, `accepte`. Java sait donc que la lambda remplace `accepte`, qu'elle reçoit une `Depense` et qu'elle renvoie un `boolean`.
+
+Une interface avec **une seule méthode à écrire** s'appelle une **interface fonctionnelle**. Une lambda ne peut remplacer que ce type d'interface.
+
+### Lire une lambda à voix haute
+
+`depense -> depense.getMontant() > 1000` a trois parties :
+
+- **à gauche**, `depense` : ce que l'action reçoit. Vous choisissez ce nom ;
+- **au milieu**, `->` : « donne » ;
+- **à droite**, `depense.getMontant() > 1000` : ce qu'elle renvoie.
+
+On lit : « pour une dépense, dis-moi si son montant dépasse 1 000 ».
+
+### Les formes possibles
+
+| Situation | Exemple |
+| --- | --- |
+| Aucun paramètre | `() -> 0` |
+| Un paramètre | `depense -> depense.getLibelle()` |
+| Deux paramètres | `(a, b) -> a + b` |
+| Plusieurs instructions | `depense -> { String nom = depense.getLibelle(); return nom.toUpperCase(); }` |
+
+Avec des accolades, il faut écrire `return` et les points-virgules, comme dans une méthode ordinaire.
+
+### Quand la lambda s'exécute-t-elle ?
+
+C'est la surprise la plus courante. **Écrire une lambda ne l'exécute pas.** On prépare une action, et quelqu'un d'autre la lancera plus tard.
+
+**Le programme : `lambdas/Moment.java`**
+
+```java
+package io.github.batobad.module00.lambdas;
+
+import io.github.batobad.module00.modele.Depense;
+
+public class Moment {
+
+    public static void main(String[] args) {
+        System.out.println("1. J'écris la lambda");
+        Condition grosse = depense -> {
+            System.out.println("3. La lambda s'exécute");
+            return depense.getMontant() > 1000;
+        };
+
+        System.out.println("2. La lambda est rangée dans une variable");
+        boolean reponse = grosse.accepte(new Depense("Salon", "Commercial", 6200));
+
+        System.out.println("4. Réponse : " + reponse);
+    }
+}
+```
+
+```bash
+java cours/module-00/src/io/github/batobad/module00/lambdas/Moment.java
+```
+
+```text
+1. J'écris la lambda
+2. La lambda est rangée dans une variable
+3. La lambda s'exécute
+4. Réponse : true
+```
+
+Pensez à une recette de cuisine : l'écrire sur une feuille ne prépare pas le plat. La lambda s'exécute quand on appelle `accepte`. Dans l'exemple d'avant, c'est la boucle de `garder` qui l'appelait, une fois par dépense.
+
+### Les interfaces déjà prêtes
+
+Notre interface `Condition` nous a servi à comprendre. En pratique, Java en fournit déjà, dans le package `java.util.function` :
+
+| Interface | Elle reçoit | Elle renvoie | Méthode à appeler |
+| --- | --- | --- | --- |
+| `Predicate<T>` | Un élément | Vrai ou faux | `test` |
+| `Function<T, R>` | Un élément | Autre chose | `apply` |
+| `Consumer<T>` | Un élément | Rien | `accept` |
+| `Supplier<T>` | Rien | Un élément | `get` |
+| `BinaryOperator<T>` | Deux éléments du même type | Un élément de ce type | `apply` |
+
+Les lettres `T` et `R` représentent des types. `Function<Depense, String>` veut dire « reçoit une `Depense`, renvoie un `String` ».
+
+**Le programme : `lambdas/Outils.java`**
+
+```java
+package io.github.batobad.module00.lambdas;
+
+import io.github.batobad.module00.modele.Depense;
+import java.util.function.BinaryOperator;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
+
+public class Outils {
+
+    public static void main(String[] args) {
+        Depense salon = new Depense("Salon", "Commercial", 6200);
+
+        Predicate<Depense> grosse = depense -> depense.getMontant() > 1000;
+        Function<Depense, String> libelle = depense -> depense.getLibelle();
+        Consumer<Depense> afficher = depense -> System.out.println("Consumer : " + depense);
+        Supplier<Depense> vide = () -> new Depense("À compléter", "RH", 0);
+        BinaryOperator<Integer> additionner = (a, b) -> a + b;
+
+        System.out.println("Predicate : " + grosse.test(salon));
+        System.out.println("Function : " + libelle.apply(salon));
+        afficher.accept(salon);
+        System.out.println("Supplier : " + vide.get());
+        System.out.println("BinaryOperator : " + additionner.apply(4800, 1500));
+    }
+}
+```
+
+```bash
+java cours/module-00/src/io/github/batobad/module00/lambdas/Outils.java
+```
+
+```text
+Predicate : true
+Function : Salon
+Consumer : Salon (6200)
+Supplier : À compléter (0)
+BinaryOperator : 6300
+```
+
+Ne les apprenez pas par cœur. Retenez les deux premières : `filter` attend un `Predicate`, et `map` attend une `Function`.
+
+### Exemple concret 1 : nettoyer et trier une liste
+
+Les listes ont des méthodes qui acceptent des lambdas, sans stream :
+
+**Le programme : `lambdas/Listes.java`**
+
+```java
+package io.github.batobad.module00.lambdas;
+
+import io.github.batobad.module00.donnees.Donnees;
+import io.github.batobad.module00.modele.Depense;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Listes {
+
+    public static void main(String[] args) {
+        List<Depense> depenses = new ArrayList<>(Donnees.depenses());
+
+        // Enlever les dépenses de moins de 1 000.
+        depenses.removeIf(depense -> depense.getMontant() < 1000);
+
+        // Trier de la plus petite à la plus grande.
+        depenses.sort((a, b) -> Integer.compare(a.getMontant(), b.getMontant()));
+
+        // Afficher chaque dépense.
+        depenses.forEach(depense -> System.out.println("- " + depense));
+    }
+}
+```
+
+```bash
+java cours/module-00/src/io/github/batobad/module00/lambdas/Listes.java
+```
+
+```text
+- Écrans (1500)
+- Ordinateurs (4800)
+- Salon (6200)
+```
+
+- `removeIf` reçoit une condition, et enlève les éléments qui y répondent.
+- `sort` reçoit une comparaison entre deux éléments, `a` et `b`.
+- `forEach` reçoit une action, et l'applique à chaque élément.
+
+`new ArrayList<>(...)` crée une copie, car la liste de `Donnees` a une taille fixe. `removeIf` et `sort` modifient vraiment la liste. Un stream, lui, ne le fait jamais.
+
+### Exemple concret 2 : les frais d'un transfert d'argent
+
+Imaginez une application de paiement mobile. Quand on envoie 25 000, les frais dépendent de la formule choisie. Les formules de cet exemple sont inventées.
+
+**Le programme : `lambdas/Transfert.java`**
+
+```java
+package io.github.batobad.module00.lambdas;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.function.Function;
+
+public class Transfert {
+
+    public static void main(String[] args) {
+        int montant = 25000;
+
+        // Chaque formule a son propre calcul des frais.
+        Map<String, Function<Integer, Integer>> formules = new LinkedHashMap<>();
+        formules.put("Gratuit", somme -> 0);
+        formules.put("Un pour cent", somme -> somme / 100);
+        formules.put("Forfait", somme -> 200);
+        formules.put("Avec plafond", somme -> Math.min(somme / 50, 400));
+
+        formules.forEach((nom, calcul) ->
+                System.out.println(nom + " : " + calcul.apply(montant) + " de frais"));
+    }
+}
+```
+
+```bash
+java cours/module-00/src/io/github/batobad/module00/lambdas/Transfert.java
+```
+
+```text
+Gratuit : 0 de frais
+Un pour cent : 250 de frais
+Forfait : 200 de frais
+Avec plafond : 400 de frais
+```
+
+Ici, les lambdas sont **rangées dans une table**, comme des valeurs ordinaires. Chaque nom est associé à un calcul. Pour ajouter une formule, il suffit d'une ligne. Sans lambda, il faudrait une suite de `if`, ou une classe par formule.
+
+### Encore plus court : la référence de méthode
+
+Quand la lambda appelle une seule méthode, on peut l'écrire avec `::`.
 
 | Lambda | Référence de méthode |
 | --- | --- |
 | `depense -> depense.getMontant()` | `Depense::getMontant` |
 | `depense -> depense.getLibelle()` | `Depense::getLibelle` |
+| `depense -> System.out.println(depense)` | `System.out::println` |
 
-Les deux font exactement la même chose.
+Les deux écritures font la même chose. Remarquez qu'il n'y a pas de parenthèses après le nom : on **désigne** la méthode, on ne l'appelle pas.
+
+**Le programme : `lambdas/References.java`**
+
+```java
+package io.github.batobad.module00.lambdas;
+
+import io.github.batobad.module00.donnees.Donnees;
+import io.github.batobad.module00.modele.Depense;
+import java.util.Comparator;
+import java.util.List;
+import java.util.function.Function;
+
+public class References {
+
+    public static void main(String[] args) {
+        List<Depense> depenses = Donnees.depenses();
+
+        Function<Depense, String> avecLambda = depense -> depense.getLibelle();
+        Function<Depense, String> avecReference = Depense::getLibelle;
+        System.out.println(avecLambda.apply(depenses.get(0)));
+        System.out.println(avecReference.apply(depenses.get(0)));
+
+        depenses.sort(Comparator.comparing(Depense::getMontant));
+        depenses.forEach(System.out::println);
+    }
+}
+```
+
+```bash
+java cours/module-00/src/io/github/batobad/module00/lambdas/References.java
+```
+
+```text
+Ordinateurs
+Ordinateurs
+Forum emploi (120)
+Brochures (780)
+Écrans (1500)
+Ordinateurs (4800)
+Salon (6200)
+```
+
+`Comparator.comparing(Depense::getMontant)` se lit : « compare les dépenses par leur montant ».
+
+### Les erreurs fréquentes
+
+**Modifier une variable extérieure.** Une lambda peut lire une variable de la méthode, mais pas la modifier :
+
+```java
+int total = 0;
+depenses.forEach(depense -> total = total + depense.getMontant());
+```
+
+```text
+error: local variables referenced from a lambda expression must be final or effectively final
+```
+
+« Effectively final » veut dire : une variable qui ne change jamais après sa première valeur. Pour un total, utilisez une boucle, ou `sum`, présenté dans la partie 6.
+
+**Réutiliser un nom.** Si la méthode contient déjà une variable `depense`, choisissez un autre nom dans la lambda. Sinon, Java répond `variable depense is already defined`.
+
+**Oublier `return` avec des accolades.** `depense -> { depense.getMontant() > 1000; }` ne compile pas. Enlevez les accolades, ou ajoutez `return`.
+
+### Quand ne pas utiliser une lambda ?
+
+Si l'action dépasse trois ou quatre lignes, écrivez une vraie méthode, avec un nom clair. Vous pourrez toujours la donner avec `::`. Une lambda doit se lire d'un coup d'œil.
+
+### Essayez tout de suite
+
+Écrivez ces quatre lambdas sur papier, puis comparez :
+
+1. Une dépense appartient-elle au département Commercial ?
+2. Le libellé d'une dépense, en majuscules.
+3. Afficher seulement le montant d'une dépense.
+4. Le plus grand de deux nombres.
+
+<details>
+<summary>Réponses</summary>
+
+```java
+Predicate<Depense> commercial = depense -> depense.getDepartement().equals("Commercial");
+Function<Depense, String> majuscules = depense -> depense.getLibelle().toUpperCase();
+Consumer<Depense> montant = depense -> System.out.println(depense.getMontant());
+BinaryOperator<Integer> maximum = (a, b) -> Math.max(a, b);
+```
+
+La dernière peut aussi s'écrire `Math::max`.
+
+</details>
 
 ## 3. Qu'est-ce qu'un stream ?
 
@@ -812,20 +1259,22 @@ public Map<String, BigDecimal> totalParDepartement(Map<Depense, BigDecimal> mont
 
 ## 15. Vérifier ses acquis
 
-1. Que signifie `depense -> depense.getMontant()` ?
+1. Que signifie `depense -> depense.getMontant()` ? S'exécute-t-elle dès qu'on l'écrit ?
 2. Quelle est la différence entre `filter` et `map` ?
 3. Que se passe-t-il si l'on n'appelle jamais `collect`, `sum` ou une autre opération finale ?
 4. La liste de départ change-t-elle après `sorted` ?
 5. Un stream est-il toujours plus rapide qu'une boucle ?
+6. Quelles interfaces une lambda peut-elle remplacer ?
 
 <details>
 <summary>Réponses</summary>
 
-1. L'action reçoit une dépense et renvoie son montant.
+1. L'action reçoit une dépense et renvoie son montant. Elle s'exécute seulement quand une autre méthode l'appelle.
 2. `filter` garde certains éléments. `map` transforme chaque élément.
 3. Rien ne s'exécute.
 4. Non. Un stream ne modifie jamais la liste de départ.
 5. Non. Son intérêt est surtout d'écrire un code plus clair.
+6. Celles qui ont une seule méthode à écrire : les interfaces fonctionnelles.
 
 </details>
 

@@ -2,7 +2,7 @@
 
 Toutes les commandes se lancent depuis le dossier `gestion-budget`. Chaque exercice part de `budget-java8`. Après chaque changement, lancez `mvn verify` : les tests doivent rester verts. La ligne « Solution » renvoie au code de `budget-moderne` quand il existe.
 
-## Module 0 : les bases des streams
+## Module 0 : les lambdas et les bases des streams
 
 Le cours et les trois exercices sont dans [cours/module-00](cours/module-00/README.md).
 

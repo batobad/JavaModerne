@@ -83,7 +83,7 @@ Les petits programmes du dossier `cours` se lancent plutôt depuis le terminal, 
 
 ## Suivre le cours
 
-- [Module 0 : les bases des streams](cours/module-00/README.md), pour ceux qui débutent avec les streams
+- [Module 0 : les lambdas et les bases des streams](cours/module-00/README.md), pour ceux qui débutent avec ces notions
 - [Module 1 : prise en main de Java 25](cours/module-01/README.md)
 - [Module 2 : écrire du code plus clair](cours/module-02/README.md)
 - [Module 3 : modéliser les données](cours/module-03/README.md)
