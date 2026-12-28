@@ -1,5 +1,7 @@
 # Module 5 : collections et streams modernes
 
+**Une question, un passage pas clair ?** Venez en parler dans les [Discussions](https://github.com/batobad/JavaModerne/discussions).
+
 À la fin de ce module, vous saurez :
 
 - créer en une ligne une liste ou une table qui ne change pas ;

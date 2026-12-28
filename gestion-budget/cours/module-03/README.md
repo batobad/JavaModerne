@@ -1,5 +1,7 @@
 # Module 3 : modéliser les données
 
+**Une question, un passage pas clair ?** Venez en parler dans les [Discussions](https://github.com/batobad/JavaModerne/discussions).
+
 À la fin de ce module, vous saurez :
 
 - créer un objet de données en une ligne avec un record ;

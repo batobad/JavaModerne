@@ -1,5 +1,7 @@
 # Module 2 : écrire du code plus clair
 
+**Une question, un passage pas clair ?** Venez en parler dans les [Discussions](https://github.com/batobad/JavaModerne/discussions).
+
 À la fin de ce module, vous saurez :
 
 - utiliser `var` sans nuire à la lecture ;

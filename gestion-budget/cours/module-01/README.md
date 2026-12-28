@@ -1,5 +1,7 @@
 # Module 1 : prise en main de Java 25
 
+**Une question, un passage pas clair ?** Venez en parler dans les [Discussions](https://github.com/batobad/JavaModerne/discussions).
+
 À la fin de ce module, vous saurez :
 
 - tester une idée avec JShell ;

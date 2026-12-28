@@ -1,5 +1,7 @@
 # Module 7 : l'API du quotidien
 
+**Une question, un passage pas clair ?** Venez en parler dans les [Discussions](https://github.com/batobad/JavaModerne/discussions).
+
 À la fin de ce module, vous saurez :
 
 - nettoyer un texte avec les nouvelles méthodes de `String` ;

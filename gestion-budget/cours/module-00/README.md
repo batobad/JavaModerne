@@ -1,5 +1,7 @@
 # Module 0 : les lambdas et les bases des streams
 
+**Une question, un passage pas clair ?** Venez en parler dans les [Discussions](https://github.com/batobad/JavaModerne/discussions).
+
 À la fin de ce module, vous saurez :
 
 - expliquer ce qu'est une lambda et pourquoi elle existe ;
