@@ -105,6 +105,31 @@ public class Donnees {
 }
 ```
 
+### `Arrays.asList` ou `List.of` ?
+
+Ce module reste en Java 8, donc il utilise `Arrays.asList`. **Depuis Java 9, on écrit plutôt `List.of`**, plus court et plus sûr :
+
+```java
+// Java 8
+List<String> avant = Arrays.asList("Informatique", "Commercial", "RH");
+
+// Java 9 et plus
+List<String> apres = List.of("Informatique", "Commercial", "RH");
+```
+
+Les deux créent une liste, mais elles ne se comportent pas pareil :
+
+| | `Arrays.asList` | `List.of` |
+| --- | --- | --- |
+| Ajouter ou enlever un élément | Interdit | Interdit |
+| Remplacer ou trier les éléments | **Permis** | Interdit |
+| Contenir `null` | **Permis** | Interdit |
+| Import | `java.util.Arrays` et `java.util.List` | `java.util.List` |
+
+« Interdit » veut dire que le code compile, mais lance une exception quand on l'exécute. Avec `List.of`, vous êtes donc sûr que personne ne modifiera la liste.
+
+Pour une liste que l'on veut modifier, partez d'une copie : `new ArrayList<>(List.of(...))`. Le [module 5](../module-05/README.md) présente `List.of`, `Set.of` et `Map.of` en détail.
+
 ## 2. D'abord, la lambda
 
 Les streams utilisent des lambdas partout. Si vous n'en avez jamais vu, prenez le temps de lire cette partie : le reste du module sera beaucoup plus simple.
@@ -603,6 +628,7 @@ package io.github.batobad.module00.lambdas;
 
 import io.github.batobad.module00.donnees.Donnees;
 import io.github.batobad.module00.modele.Depense;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Function;
@@ -610,7 +636,7 @@ import java.util.function.Function;
 public class References {
 
     public static void main(String[] args) {
-        List<Depense> depenses = Donnees.depenses();
+        List<Depense> depenses = new ArrayList<>(Donnees.depenses());
 
         Function<Depense, String> avecLambda = depense -> depense.getLibelle();
         Function<Depense, String> avecReference = Depense::getLibelle;
