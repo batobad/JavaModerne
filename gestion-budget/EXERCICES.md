@@ -44,20 +44,8 @@ Le cours et les trois exercices sont dans [cours/module-09](cours/module-09/READ
 
 ## Module 10 : migrer une application existante
 
-Reprenez une version intacte de `budget-java8` et cherchez ce qui pourrait bloquer sa migration :
-
-```bash
-jdeps --jdk-internals budget-java8/target/classes
-jdeprscan --release 25 budget-java8/target/classes
-```
-
-Les deux outils ne signalent rien ici, car l'application n'utilise que des API publiques et toujours présentes. Une application plus ancienne donne souvent un autre résultat.
-
-Passez ensuite de Java 8 à 11, 17, 21 et 25, une version à la fois, et notez chaque correction. Refaites l'exercice sur une application à vous.
+Le cours et les trois exercices sont dans [cours/module-10](cours/module-10/README.md).
 
 ## Module 11 : sujets avancés
 
-Au choix :
-
-- appelez la fonction C `strlen` avec l'API Foreign Function & Memory ;
-- signez `depenses.csv` avec l'algorithme ML-DSA, puis vérifiez la signature.
+Le cours et les trois exercices sont dans [cours/module-11](cours/module-11/README.md).

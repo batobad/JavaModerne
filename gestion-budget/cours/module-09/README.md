@@ -23,7 +23,7 @@ io/github/batobad/module09
 ```
 
 > [!NOTE]
-> Les durées et les tailles de ce module viennent de notre machine, sous Linux avec 4 processeurs. Les vôtres seront différentes. Comparez l'**écart** entre deux mesures, pas les valeurs exactes.
+> Les durées et les tailles de ce module sont des **exemples**. Elles changent selon l'ordinateur, le système et la version de Java. Faites les mesures sur votre machine, puis comparez l'**écart** entre deux résultats, pas les valeurs exactes.
 
 ## 1. La règle d'or : mesurer d'abord
 
@@ -334,7 +334,7 @@ Measure-Command { java -cp budget-moderne/target/budget-moderne-1.0-SNAPSHOT.jar
 Measure-Command { java "-XX:AOTCache=target/budget.aot" -cp budget-moderne/target/budget-moderne-1.0-SNAPSHOT.jar io.github.batobad.budget.Application }
 ```
 
-Lancez chaque commande plusieurs fois. En moyenne, nous avons obtenu 346 ms sans le cache et 292 ms avec.
+Lancez chaque commande plusieurs fois. Exemple de moyennes : 346 ms sans le cache et 292 ms avec.
 
 **Pourquoi si peu ?** L'application attend environ 200 ms ses taux de change simulés. Le cache n'accélère pas une attente. Sans elle, on passe d'environ 146 à 92 ms, soit un tiers de moins. Voilà encore pourquoi il faut comprendre ce que l'on mesure. Le gain est souvent plus grand pour une application qui charge beaucoup de classes, par exemple avec Spring.
 
@@ -388,7 +388,7 @@ Plus de 99 % de la mémoire demandée sert à des `byte[]`. À chaque tour, Java
     }
 ```
 
-Chez nous, la durée passe de 1643 à 5 ms. Pour deux ou trois textes, `+` reste très bien. Le problème vient de la boucle.
+Dans notre exemple, la durée passe de 1643 à 5 ms. Pour deux ou trois textes, `+` reste très bien. Le problème vient de la boucle.
 
 </details>
 
@@ -452,4 +452,4 @@ L'option ne change rien pour cet objet : le programme affiche 146 Mo dans les de
 - [JEP 519 : en-têtes d'objets compacts](https://openjdk.org/jeps/519)
 - [JEP 514 : créer un cache AOT en une commande](https://openjdk.org/jeps/514)
 
-**Module suivant :** migrer une application existante, en préparation
+**Module suivant :** [migrer une application existante](../module-10/README.md)

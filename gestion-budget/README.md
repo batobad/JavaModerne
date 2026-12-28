@@ -93,7 +93,7 @@ Les petits programmes du dossier `cours` se lancent plutôt depuis le terminal, 
 - [Module 7 : l'API du quotidien](cours/module-07/README.md)
 - [Module 8 : modules et livraison](cours/module-08/README.md)
 - [Module 9 : performance et observabilité](cours/module-09/README.md)
-
-Les supports des autres modules suivront.
+- [Module 10 : migrer une application existante](cours/module-10/README.md)
+- [Module 11 : sujets avancés](cours/module-11/README.md)
 
 Les exercices de chaque module sont dans [EXERCICES.md](EXERCICES.md). Travaillez dans `budget-java8`, puis comparez avec `budget-moderne`. À partir du module 1, passez `maven.compiler.release` de `8` à `25` dans `budget-java8/pom.xml`.

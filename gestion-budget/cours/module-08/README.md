@@ -296,7 +296,7 @@ image/bin/java --list-modules
 
 Il n'y a que trois modules : le vôtre, `java.base` et `jdk.localedata`. Les numéros de version changent selon votre JDK.
 
-**Et la taille ?** Sur notre machine sous Linux, le JDK complet occupe environ 330 Mo, et cette image environ 42 Mo.
+**Et la taille ?** Par exemple, pour un JDK complet d'environ 330 Mo, cette image occupe environ 42 Mo. Les tailles changent selon le système et le JDK.
 
 > [!IMPORTANT]
 > **Le piège des langues.** Sans `jdk.localedata`, l'application démarre, mais les montants s'affichent à l'américaine : `F CFA 3,148,594` au lieu de `3 148 594 F CFA`. Il n'y a **aucun message d'erreur**. `java.base` ne contient que les règles de l'anglais des États-Unis. Testez donc toujours l'image elle-même, pas seulement le projet.
@@ -498,7 +498,7 @@ Résultat : `Moyenne : 3150`. Vous pouvez changer ou renommer `Moyenne` sans gê
 2. Une classe `public` d'un package non exporté est-elle visible des autres modules ?
 3. Une application Java 25 doit-elle avoir un `module-info.java` ?
 4. Que contient une image créée par `jlink` ?
-5. Peut-on créer sous Linux une image pour Windows avec les commandes de ce module ?
+5. Peut-on créer sous Windows une image pour Linux avec les commandes de ce module ?
 6. Pourquoi ajouter `jdk.localedata` ?
 
 <details>
