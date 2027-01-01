@@ -10,7 +10,7 @@
 - traduire une boucle en stream ;
 - dire ce que les streams changent vraiment, et quand garder une boucle.
 
-**Avant de commencer :** il faut connaître les classes, les méthodes, les listes et la boucle `for`. Si vous utilisez déjà `filter`, `map` et `collect` sans hésiter, passez au [module 1](../module-01/README.md).
+**Avant de commencer :** il faut connaître les classes, les méthodes, les listes et la boucle `for`. Si ce n'est pas le cas, suivez d'abord [Les bases de Java](../../../cours-bases-java/README.md). Si vous utilisez déjà `filter`, `map` et `collect` sans hésiter, passez au [module 1](../module-01/README.md).
 
 Les lambdas et les streams existent depuis Java 8. Les programmes de ce module créent leurs listes avec `List.of`, arrivé avec Java 9 : **il faut donc Java 9 au minimum**. Pour lancer les exemples avec les commandes ci-dessous, utilisez le JDK 25, comme dans le reste du cours.
 

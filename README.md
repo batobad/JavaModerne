@@ -10,7 +10,12 @@
 [![Cours gratuit en français](https://img.shields.io/badge/cours-gratuit%20en%20fran%C3%A7ais-5C4238)](gestion-budget)
 [![Poser une question dans les Discussions](https://img.shields.io/badge/questions-Discussions-5C4238)](https://github.com/batobad/JavaModerne/discussions)
 
-Apprendre les nouveautés de Java, de Java 9 à Java 25, en modernisant de vraies applications. Le projet s'adresse aux développeurs professionnels et aux étudiants qui connaissent déjà les bases de Java.
+Apprendre les nouveautés de Java, de Java 9 à Java 25, en modernisant de vraies applications. Le projet s'adresse aux développeurs professionnels et aux étudiants.
+
+## Par où commencer ?
+
+- **Vous débutez en Java, ou en programmation :** suivez d'abord [Les bases de Java](cours-bases-java/README.md), 14 modules qui partent de zéro.
+- **Vous connaissez déjà les classes, les listes et les exceptions :** passez directement à [JavaModerne](gestion-budget/README.md#suivre-le-cours).
 
 ## Une question, un passage pas clair ?
 
